@@ -2,6 +2,6 @@
 // You find them in Firebase: Project settings, Your apps, Config.
 // They only say which project to use. They are not passwords, so they can be public.
 window.NIGHTSTAND_SYNC = {
-  apiKey: '',
-  projectId: '',
+  apiKey: 'AIzaSyDnaNJ97EBzajA1kRvUo537fsAyxpwpbz4',
+  projectId: 'nightstand-39c02',
 };
