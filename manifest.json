@@ -1,0 +1,17 @@
+{
+  "name": "Nightstand",
+  "short_name": "Nightstand",
+  "description": "What you're playing, reading and watching, and the two you'll pick up tomorrow.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14342e",
+  "theme_color": "#14342e",
+  "lang": "en",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
