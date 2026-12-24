@@ -23,7 +23,7 @@
 
 :root{
   --night:#14342e; --night-2:#1b423a; --night-3:#24534a; --rail:#3c7063;
-  --ink:#ecf5ee; --ink-2:#a6c5ba; --lamp:#ffd877; --lamp-ink:#2c2406; --alert:#ffb3a1;
+  --ink:#ecf5ee; --ink-2:#a6c5ba; --lamp:#ffd877; --lamp-ink:#2c2406; --alert:#ffb3a1; --love:#d5304f;
   --ps5:#4a78ea; --switch:#e8574a; --comic:#f191b4; --book:#c2b0f3; --film:#f49a5c;
   --title:"Sofia Sans Extra Condensed","Arial Narrow",-apple-system,sans-serif;
   --text:"Sofia Sans",-apple-system,"Helvetica Neue",sans-serif;
@@ -166,6 +166,9 @@ h2{font-size:30px;line-height:1}
 }
 .wall .slot{grid-template-rows:var(--h)}
 .medal{position:absolute;z-index:1;bottom:5px;right:5px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--lamp);color:var(--lamp-ink);box-shadow:0 2px 6px rgba(3,18,14,.5)}
+.medal.story{width:20px;height:20px;background:rgba(13,38,33,.8);color:#d3e6de;box-shadow:none}   /* there, but quiet */
+.medal.love{background:var(--ink);color:var(--love)}
+.medal.love svg,.tier.love svg,.heart [aria-pressed=true] svg{fill:currentColor}
 .cap{display:none}
 /* the list */
 .az{list-style:none;padding:0;margin-top:14px}
@@ -178,6 +181,7 @@ h2{font-size:30px;line-height:1}
 .meta .of{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .meta .tier{display:inline-flex;flex:none;align-items:center;gap:4px;font-weight:600}
 .meta .tier.max{color:var(--lamp)}
+.tier.love{color:#ffa9b8}
 .line time{font-size:14px;color:var(--ink-2);white-space:nowrap}
 a.pill{color:inherit;text-decoration:none}
 a.pill.on{color:var(--lamp-ink)}
@@ -191,6 +195,7 @@ a.pill.on{color:var(--lamp-ink)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:20px;padding:4px;border-radius:16px;background:var(--night)}
 .seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;font-weight:600;color:var(--ink-2)}
 .seg button[aria-pressed=true]{background:var(--lamp);color:var(--lamp-ink)}
+.seg.heart button[aria-pressed=true]{background:var(--ink);color:var(--love)}
 .seg.cats{flex:none;margin:6px var(--gut) 8px}
 .seg.cats button{font-size:15px;gap:6px}
 .seg.cats button[aria-pressed=true]{background:var(--night-3);color:var(--ink)}
@@ -219,9 +224,6 @@ a.pill.on{color:var(--lamp-ink)}
 .moves{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .moves .pill{min-height:40px;padding:0 14px;font-size:15px;gap:6px}
 .moves .pill.bad{background:none;color:var(--alert);box-shadow:inset 0 0 0 1px var(--rail)}
-.picker{position:relative;cursor:pointer}
-.picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
-.picker:focus-within{outline:3px solid var(--lamp);outline-offset:3px}
 .tick{list-style:none;padding:0;margin-top:4px}
 .tick li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 4px}
 .tick li > .moves{width:100%;margin:0 0 14px;padding-left:48px}
@@ -232,17 +234,20 @@ a.pill.on{color:var(--lamp-ink)}
 .quick input::placeholder{color:#7fa496;opacity:1}
 .quick .pill{min-height:48px;border-radius:14px}
 .gone{display:flex;align-items:center;gap:6px;margin-bottom:10px;padding:2px 6px 2px 16px;border-radius:14px;background:var(--night-3);font-size:16px}
-.gone span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gone span{flex:1;min-width:0;padding:8px 0;line-height:1.3;overflow-wrap:anywhere}
 .gone button{min-height:44px;padding:0 12px;font-weight:600;color:var(--lamp)}
 .round.bell.none-yet{color:var(--ink-2)}
 .tick li + li{border-top:1px solid var(--night-3)}
 .tickb{flex:none;width:44px;height:50px;display:grid;place-items:center;color:var(--lamp)}
 .ntext{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;min-height:50px;padding:13px 0;text-align:left;line-height:1.3;overflow-wrap:anywhere}
 .tick .done .ntext{color:var(--ink-2);text-decoration:line-through}
-.soon{margin-top:18px}
-.soon:empty{display:none}
+.tickb.soon{color:var(--ink-2)}
+.rem section + section{margin-top:24px}
+.moves .quick{width:100%;margin-top:4px}
+.moves .quick .pill{min-height:48px}
 .person{margin-top:30px}
-.who:first-child .person:first-child{margin-top:0}
+.who:first-child .person:first-child,.others{margin-top:0}
+.others + div:not([hidden]){margin-top:34px;padding-top:24px;border-top:1px solid var(--night-3)}
 .body .person h3{margin:0;font:700 26px/1.05 var(--title)}
 .person > .info{margin:4px 0 14px}
 .lead{margin:0 0 14px}
@@ -577,10 +582,12 @@ const HINT = {
   comic: 'Title (English or Italian), author', book: 'Title (English or Italian), author', film: 'Title (English or Italian), actor…',
 };   // films already finished live on Letterboxd
 
-// How far a game was taken. Each console uses its own word for "everything done".
+// How far a game was taken (each console uses its own word for "everything done"), and the books and comics you loved.
+const LOVED = { love: { name: 'Loved', ask: 'Loved it', icon: 'heart' } };
 const TIERS = {
   ps5:    { max: { name: 'Platinum', ask: 'Platinum trophy', icon: 'trophy' }, story: { name: 'Story', ask: 'Just the story', icon: 'flag' } },
   switch: { max: { name: '100%', ask: '100% completed', icon: 'star' }, story: { name: 'Story', ask: 'Just the story', icon: 'flag' } },
+  comic: LOVED, book: LOVED,
 };
 
 /* ---------- small helpers ---------- */
@@ -616,6 +623,7 @@ const PATHS = {
   install: '<path d="M12 3.500v11M7.500 10.500 12 15l4.500-4.500M4.500 19.500h15"/>',
   trophy: '<path d="M8 4h8v6a4 4 0 0 1-8 0ZM8 5.500H4.500c0 3 1.300 4.700 3.700 5M16 5.500h3.500c0 3-1.300 4.700-3.700 5M12 14v4M8.500 20h7"/>',
   star: '<path d="m12 4 2.400 5 5.600.700-4.100 3.800 1.100 5.500-5-2.700L7 19l1.100-5.500L4 9.700 9.600 9Z"/>',
+  heart: '<path d="M12 19.800C8 16.800 4 13.700 4 9.700A4.200 4.200 0 0 1 8.200 5.500c1.600 0 3 .9 3.800 2.300.8-1.400 2.200-2.300 3.800-2.300A4.200 4.200 0 0 1 20 9.700c0 4-4 7.100-8 10.100Z"/>',
   flag: '<path d="M6 20.500V4.500h11.500L15 8.500l2.500 4H6"/>',
   out: '<path d="M14 5h5v5M19 5l-8.500 8.500M17 14v4.500H5.500V7H10"/>',
   calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',
@@ -925,7 +933,7 @@ async function wikis(cat, q, signal) {
     const y = byPage.get(x.page);
     if (y) { y.alt = [...new Set([...(y.alt || []), ...(x.alt || [])])]; y.bonus = Math.max(y.bonus || 0, x.bonus || 0); } else byPage.set(x.page, x);
   }
-  list = [...byPage.values()];
+  list = [...byPage.values()].map(x => ({ ...x, wiki: x.page }));
   list.partial = got.some(r => r.status === 'rejected');
   return list;
 }
@@ -944,14 +952,14 @@ async function pcGames(q, signal) {
 }
 
 // Notes for students and the like, unless that is what was typed.
-const ABOUT_A_BOOK = /\b(study guide|summary|supersummary|bookrags|sparknotes|cliffsnotes|litcharts|workbook|analisi del libro|riassunto|lesson plans?|unauthorized|quiz|trivia)\b/i;
+const ABOUT_A_BOOK = /\b(fiche de lecture|gu[ií]a de lectura|resumen\w*|lekt[uü]rehilfe|zusammenfassung|study guide|summary|supersummary|bookrags|sparknotes|cliffsnotes|litcharts|workbook|analisi del libro|riassunto|lesson plans?|unauthorized|quiz|trivia)\b/i;
 async function appleBooks(q, wantComics, signal, country = STORE_COUNTRY) {
   const p = new URLSearchParams({ term: q, media: 'ebook', entity: 'ebook', country, limit: 100 });
   const d = await getJSON(`https://itunes.apple.com/search?${p}`, signal, {}, 6000);
   return d.results
     .filter(r => {
-      const genres = (r.genres || []).join(' ');
-      return r.trackName && r.artworkUrl100 && /fumett|manga|comic|graphic/i.test(genres) === wantComics && !/eroti/i.test(genres)
+      const genres = norm((r.genres || []).join(' '));
+      return r.trackName && r.artworkUrl100 && /fumett|manga|comic|graphic|\bbd\b|少年|少女|青年|女性|マンガ|コミック/.test(genres) === wantComics && !/eroti/i.test(genres)
         && (!ABOUT_A_BOOK.test(`${r.trackName} ${r.artistName}`) || ABOUT_A_BOOK.test(q));
     })
     .map(r => ({
@@ -1075,7 +1083,7 @@ async function findTitles(cat, q, signal) {
     const i = isManga(x) ? left.findIndex(m => norm(m.title) === norm(x.title) || m.alt.some(a => norm(a) === norm(x.title))) : -1;
     if (i < 0) return x;
     const [m] = left.splice(i, 1);
-    return { ...m, title: x.title, alt: [...new Set([...(x.alt || []), m.title, ...m.alt])] };
+    return { ...m, wiki: x.wiki, title: x.title, alt: [...new Set([...(x.alt || []), m.title, ...m.alt])] };
   }).concat(left);
 
   const translated = p => (print ? quiet(p.then(a => (a.length ? inEnglish(cat, a, main, signal) : a))) : p);
@@ -1117,6 +1125,101 @@ function remember(box, key, make, good = () => true) {
     if (box.size > 60) box.delete(box.keys().next().value);
   }
   return box.get(key);
+}
+
+/* ---------- other versions of a cover ----------
+   The same title as it came out elsewhere: posters and boxes from Wikipedia in other languages,
+   every edition Open Library knows, and the book shops of other countries. */
+
+const languageNames = new Intl.DisplayNames(['en'], { type: 'language' });
+const languageOf = code => { try { const n = languageNames.of(code); return n === code ? '' : n; } catch { return ''; } };
+// Wikipedias that keep covers, in the order they are looked at
+const COVER_WIKIS = ['zh', 'ja', 'ko', 'it', 'en', 'fr', 'es', 'de', 'pt', 'ru', 'pl', 'tr', 'th', 'vi', 'uk', 'fi', 'he', 'fa', 'hu', 'el', 'id', 'ar', 'cs', 'sv', 'nl', 'ka', 'zh-yue'];
+const SHOPS = { it: 'it', us: 'en', jp: 'ja', fr: 'fr', es: 'es', de: 'de' };   // Apple Books: country and language
+// Wikipedias share pictures under the same file name; elsewhere every address is its own picture.
+const pictureKey = url => (/wikimedia\.org/.test(url)
+  ? decodeURIComponent(url.split('?')[0].split('/').pop()).replace(/^\d+px-/, '').replace(/[\s_]+/g, ' ').toLowerCase() : url);
+// "1980 novel by Umberto Eco" and "Umberto Eco, 1980" both say who wrote it
+const writerOf = sub => sub.match(/\b(?:by|di|da) (\p{Lu}.*)$/u)?.[1]
+  || (/\d{4}s?\b(?!$)|\b(novel|book|comics?|manga|series|album|graphic|fumett\w+|romanzo|film|game)\b/i.test(sub) ? '' : sub.replace(/, \d{4}$/, ''));
+// One from each list in turn, so the first covers on screen are all different
+const inTurn = lists => Array.from({ length: Math.max(0, ...lists.map(l => l.length)) }, (_, i) => lists.map(l => l[i]).filter(Boolean)).flat();
+
+/* Calls `add` with each batch as it arrives. `item` is the title whose cover is changing.
+   Answers true when every catalogue was reached. */
+async function otherVersions(cat, typed, item, signal, add) {
+  const kind = kindOf(cat), print = kind === 'book' || kind === 'comic', whole = plainQuery(typed);
+  const sub = norm(typed) === norm(item.title) ? item.sub : '', author = writerOf(sub);
+  const seen = new Set([pictureKey(item.cover || '')]);
+  const give = list => {
+    const fresh = list.filter(x => x.cover && !seen.has(pictureKey(x.cover)) && seen.add(pictureKey(x.cover)));
+    if (fresh.length && !signal.aborted) add(fresh);
+  };
+
+  // Its Wikipedia page, and what it is called in every language
+  const look = async t => { const r = await searchAll(cat, t, signal); if (r.partial) all = false; return r.filter(x => x.wiki); };
+  let all = true, base = whole, vol = '', pages = await look(base);
+  if (kind === 'comic' && volume(whole)[2] && !pages.some(x => isExactly(x, whole))) {   // one volume: its series has the page
+    [, base, vol] = volume(whole);
+    pages = await look(base);
+  }
+  const sameVolume = t => !vol || +volume(t)[2] === +vol;
+  const home = pages.find(x => norm(x.title) === norm(base) && sub && norm(x.sub) === norm(sub))
+    || pages.find(x => isExactly(x, base) && x.cover) || pages.find(x => isExactly(x, base));
+  const names = new Map();
+  if (home) {
+    const local = home.wiki.startsWith(LOCAL_WIKI + ':'), lang = local ? LOCAL_WIKI : 'en', title = local ? home.wiki.slice(LOCAL_WIKI.length + 1) : home.wiki;
+    const d = await wikiQuery(lang, { titles: title, redirects: 1, prop: 'langlinks', lllimit: 'max' }, signal).catch(() => ({}));
+    names.set(lang, title);
+    for (const l of d.pages?.[0]?.langlinks || []) names.set(l.lang, l.title.split('#')[0]);
+  }
+  const called = lang => localName(names.get(lang) || '') || base;
+
+  const posters = async () => {
+    const isCover = t => t && t.width / t.height <= (kind === 'film' ? .95 : 1.15) && !/logo|\.svg/i.test(t.source)
+      && (!/\/commons\//.test(t.source) || /cover|poster|copertina|portada|affiche|capa|box.?art/i.test(t.source));
+    const langs = COVER_WIKIS.filter(l => names.has(l));
+    let answers = 0;
+    for (let i = 0; i < langs.length && !signal.aborted; i += 3) {
+      const got = await Promise.allSettled(langs.slice(i, i + 3).map(async l => {
+        const t = (await wikiQuery(l, { titles: names.get(l), redirects: 1, prop: 'pageimages' }, signal)).pages?.[0]?.thumbnail;
+        answers++;
+        return isCover(t) ? { title: `${languageOf(l)} version`, line: called(l), cover: t.source.split('?')[0], ar: t.width / t.height } : null;
+      }));
+      give(got.map(r => r.value).filter(Boolean));
+    }
+    if (answers < langs.length) throw new Error('some didn’t answer');
+  };
+  const editions = async () => {
+    const known = [...new Set([base, ...[...names.values()].map(localName)])];
+    const docs = (await getJSON(`https://openlibrary.org/search.json?${new URLSearchParams({ q: `${base} ${vol} ${author}`.trim(), limit: 12, fields: 'key,title,author_name,edition_count' })}`, signal, {}, 12000)).docs
+      .filter(d => d.title && sameVolume(d.title) && (!author || by(`by ${author}`, (d.author_name || []).join(' ')))).sort((a, b) => b.edition_count - a.edition_count);
+    const same = docs.filter(d => known.some(n => key(n) === key(d.title))), near = docs.filter(d => !same.includes(d) && known.some(n => covers(d.title, n)));
+    const works = same[0]?.edition_count >= 20 ? [same[0]] : [...same, ...near].slice(0, 3);
+    const books = (await Promise.all(works.map(w => getJSON(`https://openlibrary.org${w.key}/editions.json?limit=300`, signal, {}, 12000)))).flatMap(d => d.entries || []);
+    const byLanguage = new Map([['Italian', []], ['English', []]]);
+    for (const e of books) if (e.covers?.[0] > 0) {
+      const lang = languageOf(e.languages?.[0]?.key.split('/').pop() || ''), year = String(e.publish_date || '').match(/\d{4}/)?.[0];
+      byLanguage.has(lang) || byLanguage.set(lang, []);
+      byLanguage.get(lang).push({ title: e.title || base, line: [lang, e.publishers?.[0], year].filter(Boolean).join(', '),
+        cover: `https://covers.openlibrary.org/b/id/${e.covers[0]}-L.jpg`, small: `https://covers.openlibrary.org/b/id/${e.covers[0]}-M.jpg` });
+    }
+    give(inTurn([...byLanguage.values()]));
+  };
+  const shops = async () => {
+    // Only where its local name is known: a foreign shop also sells the English one.
+    const got = await Promise.allSettled(Object.entries(SHOPS).filter(([, l]) => l === 'en' || l === LOCAL_WIKI || names.has(l)).map(async ([country, lang]) => {
+      const name = called(lang), found = await appleBooks(`${name} ${vol}`.trim(), kind === 'comic', signal, country);
+      return found.filter(x => covers(x.title, name) && sameVolume(x.title) && (kind !== 'book' || !author || country === 'jp' || by(`by ${author}`, x.sub)))
+        .sort((a, b) => volume(a.title)[2] - volume(b.title)[2]).map(x => ({ ...x, line: lang === 'en' || norm(name) !== norm(base) ? `${languageOf(lang)} edition` : x.sub }));
+    }));
+    if (got.every(r => r.status === 'rejected')) throw got[0].reason;
+    give(inTurn(got.map(r => r.value || [])));
+  };
+  const steam = async () => give((await pcGames(base, signal)).filter(x => key(x.title.replace(EDITION, '')) === key(base)).map(x => ({ ...x, line: 'PC version' })));
+
+  const got = await Promise.allSettled([posters(), ...(print ? [editions(), shops()] : kind === 'game' ? [steam()] : [])]);
+  return all && got.every(r => r.status === 'fulfilled');
 }
 
 /* ---------- searching by name: directors, actors, studios, series, authors ----------
@@ -1303,7 +1406,7 @@ function todayView() {
   return out;
 }
 
-const finishedLine = it => { const t = TIERS[it.cat]?.[it.tier]; return t ? `Finished today: ${t.ask}` : 'Finished today'; };
+const finishedLine = it => { const t = TIERS[it.cat]?.[it.tier]; return !t ? 'Finished today' : it.tier === 'love' ? 'Finished today, loved it' : `Finished today: ${t.ask}`; };
 function nowRow(c) {
   const it = state.now[c], next = state.next[c], left = stayed(c);
   const kind = h('div', { class: 'kind' }, icon(c, 19), CATS[c].name);
@@ -1438,8 +1541,8 @@ function libraryView() {
   if (tiers && items.length) {
     const has = t => items.filter(x => x.tier === t).length;
     if (level !== 'all' && !has(level)) level = 'all';
-    out.push(chips('Completion', [['all', 'Any', 0], ['max', tiers.max.name, has('max'), tiers.max.icon], ['story', tiers.story.name, has('story'), tiers.story.icon], ['', 'Not set', has('')]]
-      .filter(([k, , n]) => k === 'all' || n), level, t => { level = t; render(); }, 'small'));
+    const some = [...Object.entries(tiers).map(([k, t]) => [k, t.name, has(k), t.icon]), ...(tiers.max ? [['', 'Not set', has('')]] : [])].filter(([, , n]) => n);
+    if (some.length) out.push(chips(tiers.max ? 'Completion' : 'Loved', [['all', 'Any', 0], ...some], level, t => { level = t; render(); }, 'small'));
     if (level !== 'all') items = items.filter(x => x.tier === level);
   }
   if (filter === 'film') out.push(letterboxdPart());
@@ -1488,7 +1591,7 @@ function libraryWall(items) {
   const box = h('div'), open = it => () => openItem('library', it.cat, it.id);
   const onShelf = it => {
     const t = TIERS[it.cat]?.[it.tier], cover = coverEl(it, 'lazy');
-    if (it.tier === 'max') cover.append(h('span', { class: 'medal' }, icon(t.icon, 15)));
+    if (t) cover.append(h('span', { class: `medal ${it.tier}` }, icon(t.icon, it.tier === 'story' ? 12 : 15)));
     return h('button', { class: 'slot', type: 'button', 'aria-label': [it.title, CATS[it.cat].name, t?.name].filter(Boolean).join(', '), onclick: open(it) },
       stand(cover), h('span', { class: 'cap', 'aria-hidden': 'true' }, it.title));
   };
@@ -1544,19 +1647,19 @@ function change(message, fn) {
 
 const WISH_LINE = 'One per category. When you finish the current one, this takes its place from the next day.';
 
-// Games ask how far you got. When finishing, every kind asks first: closing or "Not yet" changes nothing.
+// Games ask how far you got, books and comics whether you loved them. When finishing, every kind asks first: closing or "Not yet" changes nothing.
 function askTier(it, done, finishing) {
-  const t = TIERS[it.cat];
-  if (!t && !finishing) return done('');
-  const next = finishing && state.next[it.cat];
+  const t = TIERS[it.cat] || {};
+  if (!t.max && !finishing) return done('');
+  const next = finishing && state.next[it.cat], pick = (k, text) => h('button', { class: 'btn', type: 'button', onclick: () => done(k) }, icon(t[k].icon, 22), text);
   showSheet(() => [
-    sheetTop(t ? 'How far did you get?' : 'Finished it?'),
+    sheetTop(t.max ? 'How far did you get?' : 'Finished it?'),
     h('div', { class: 'body' },
       h('div', { class: 'face' }, stand(coverEl(it))),
       h('p', { class: 'sub' }, it.title),
       h('div', { class: 'acts' },
-        t ? ['max', 'story'].map(k => h('button', { class: 'btn', type: 'button', onclick: () => done(k) }, icon(t[k].icon, 22), t[k].ask))
-          : btn('Yes, it’s finished', () => done(''), 'main'),
+        t.max ? ['max', 'story'].map(k => pick(k, t[k].ask))
+          : [btn('Yes, it’s finished', () => done(''), 'main'), t.love && pick('love', 'Yes, and I loved it')],
         finishing && btn('Not yet', backSheet)),
       finishing && h('p', { class: 'info center' }, next
         ? `It moves to your library. ${next.title} takes its place from tomorrow. Today stays as it is.`
@@ -1712,12 +1815,12 @@ function openItem(where, c, id) {
 
     const dates = [it.started && `Started ${fullDate(it.started)}`].filter(Boolean);
     const t = where === 'library' && TIERS[c];
-    const howFar = t && h('div', { class: 'seg', role: 'group', 'aria-label': 'How far you got' }, ['max', 'story'].map(k =>
+    const howFar = t && h('div', { class: `seg ${t.love ? 'heart' : ''}`, role: 'group', 'aria-label': t.love ? 'Did you love it?' : 'How far you got' }, Object.keys(t).map(k =>
       h('button', { type: 'button', 'aria-pressed': String(it.tier === k), onclick: e => {
         it.tier = it.tier === k ? '' : k;
         save();
         for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget && !!it.tier));
-      } }, icon(t[k].icon, 20), t[k].name)));
+      } }, icon(t[k].icon, 20), t.love ? t[k].ask : t[k].name)));
     const when = where === 'library' && h('label', { class: 'field' }, h('span', null, 'Finished on (optional)'),
       h('input', { type: 'date', value: it.finished || '', max: dayKey(0), onchange: e => {
         const v = e.target.value;
@@ -1752,7 +1855,7 @@ function openSearch(where, c, getItem) {
     });
     const list = h('div', { class: 'found', 'aria-live': 'polite' });
     const who = h('div', { class: 'who' });
-    const results = h('div', null, list, who);
+    const results = h('div', null, list, who), others = h('section', { class: 'person others', hidden: true });
     const msg = h('p', { class: 'info' });
     const extra = h('div', { class: 'acts own' });
     const lead = past && h('p', { class: 'info lead', role: 'status' });
@@ -1780,7 +1883,7 @@ function openSearch(where, c, getItem) {
           it.tier = tier; start = '';
           state.library.unshift(it); added.unshift(it.id);
           save();
-          TIERS[c] ? backSheet() : paintSheet();
+          TIERS[c]?.max ? backSheet() : paintSheet();   // only games were asked something
           navigator.storage?.persist?.().catch(() => {});
         });
         return;
@@ -1819,6 +1922,11 @@ function openSearch(where, c, getItem) {
       list.className = 'found load';
       list.replaceChildren(...Array.from({ length: 6 }, () => h('div', { class: 'slot' }, stand(h('div', { class: 'cover' })))));
       who.replaceChildren();
+      if (where === 'cover') {                 // the same title as it came out elsewhere comes first
+        others.hidden = false;
+        others.replaceChildren(h('h3', null, 'Other versions'), h('p', { class: 'info', role: 'status' }, 'Looking for posters and editions from other countries…'), h('div', { class: 'found' }));
+        results.hidden = true;
+      }
       // Titles and names are searched at the same time; each appears as soon as it is ready.
       let titles = null, names = null, broke = false, gaps = false, waiting = 0;
       const cards = new Map(), sizes = new Map();
@@ -1864,8 +1972,17 @@ function openSearch(where, c, getItem) {
             : `Nothing found for “${q}”. Check the spelling, or add it yourself:`
           : done && gaps ? 'One of the catalogues didn’t answer, so something may be missing. You can search again in a minute.' : '';
       };
+      if (where === 'cover') {
+        const more = [], box = $('.found', others), say = t => { if (me === ctl) $('.info', others).textContent = t; };
+        const show = batch => { more.push(...batch); if (me === ctl) fill(box, 'versions', more, 18, x => x.line); };
+        // The search comes back below only when this is complete, so nothing moves under a finger.
+        otherVersions(c, q, getItem(), me.signal, show).catch(() => false).then(reached => {
+          say((more.length ? `${more.length} found. Tap one to use it.` : reached ? 'None found for this title. The search results are below.' : '')
+            + (reached ? '' : ' Some catalogues didn’t answer: try again in a minute for more.'));
+        }).then(() => { if (me === ctl) { results.hidden = false; paint(); } });
+      }
       // If the titles are only loose matches, wait a moment for the names, so the results don't jump under a finger.
-      const people = searchNames(c, q, me.signal).then(r => { names = r; }, () => { names = []; });
+      const people = (where === 'cover' ? Promise.resolve([]) : searchNames(c, q, me.signal)).then(r => { names = r; }, () => { names = []; });
       people.then(paint);
       searchAll(c, q, me.signal).then(r => {
         titles = r; gaps = !!r.partial;
@@ -1884,7 +2001,7 @@ function openSearch(where, c, getItem) {
       past && h('div', { class: 'seg cats', role: 'group', 'aria-label': 'Category' }, BACKLOG.map(k =>
         h('button', { type: 'button', 'aria-pressed': String(k === c), onclick: () => { ctl?.abort(); clearTimeout(timer); c = k; start = query; paintSheet(); } }, icon(k, 20), CATS[k].name))),
       input,
-      h('div', { class: 'body' }, lead, results, msg, extra),
+      h('div', { class: 'body' }, lead, others, results, msg, extra),
     ];
   }, { tall: true });
 }
@@ -2029,25 +2146,48 @@ function openUpcoming() {
   });
 }
 
-// The window that opens with the app. Today's list can be changed all day: add, edit, move, delete.
+// The window that opens with the app: today's list and what is coming. Everything can be changed at any time: add, edit, move, delete.
 function openReminders() {
-  let draft = '', typing = false, menu = '', gone = null;
+  let draft = '', typing = false, menu = '', dating = '', said = null;
   showSheet(() => {
-    const late = lateNotes(), today = notesOn(dayKey(0)), soon = notesOn(dayKey(1)).length;
-    const redo = lost => {
+    const late = lateNotes(), today = notesOn(dayKey(0)), coming = new Map();
+    for (const n of state.notes.filter(x => x.day > dayKey(0)).sort(noteSort)) coming.set(n.day, [...(coming.get(n.day) || []), n]);
+    const redo = message => {
       const y = $('.body', dlg)?.scrollTop || 0;
-      gone = lost || null;
+      said = message || null;
       save(); render(); paintSheet();
-      $('.body', dlg).scrollTop = y;
+      $('.body', dlg).scrollTop = message ? 0 : y;
     };
-    const move = (n, d) => { n.day = d; n.done = false; menu = ''; redo(); };
-    const drop = n => { state.notes = state.notes.filter(x => x.id !== n.id); menu = ''; redo(n); };
-    const other = n => {
-      const pick = h('input', { type: 'date', min: dayKey(0), 'aria-label': `Another day for ${n.text}`,
-        onclick: e => { try { e.target.showPicker(); } catch { /* the field itself opens it */ } },
-        onchange: e => { const v = e.target.value; if (/^\d{4}-\d\d-\d\d$/.test(v) && v >= dayKey(0)) move(n, v); } });
-      return h('span', { class: 'pill picker' }, icon('calendar', 18), 'Another day', pick);
+    // Every change says what happened and can be taken back.
+    const move = (n, d) => {
+      const was = { day: n.day, done: n.done };
+      n.day = d; n.done = false; menu = dating = '';
+      redo({ text: `“${n.text}” moved to ${dayName(d).replace(/^To(?=day|mor)/, 'to')}.`, undo: () => Object.assign(n, was) });
     };
+    const drop = n => {
+      state.notes = state.notes.filter(x => x.id !== n.id); menu = dating = '';
+      redo({ text: `“${n.text}” deleted.`, undo: () => state.notes.push(n) });
+    };
+    const bad = n => h('button', { class: 'pill bad', type: 'button', onclick: () => drop(n) }, 'Delete');
+    // The date is chosen first and confirmed with Move: a phone fills in today as soon as its calendar opens.
+    const other = n => h('button', { class: 'pill', type: 'button', 'aria-expanded': String(dating === n.id), onclick: () => { dating = dating === n.id ? '' : n.id; redo(); } }, icon('calendar', 18), 'Another day');
+    const dateForm = n => {
+      if (dating !== n.id) return null;
+      const d = h('input', { type: 'date', min: dayKey(0), value: n.day > dayKey(1) ? n.day : dayKey(1), 'aria-label': `New day for ${n.text}` });
+      return h('form', { class: 'quick', novalidate: true, onsubmit: e => {
+        e.preventDefault();
+        if (/^\d{4}-\d\d-\d\d$/.test(d.value) && d.value >= dayKey(0)) move(n, d.value); else d.focus();
+      } }, d, h('button', { class: 'pill', type: 'submit' }, 'Move'));
+    };
+    // One line: today's can be ticked, all of them can be changed.
+    const line = n => h('li', { class: n.done ? 'done' : '' },
+      n.day === dayKey(0)
+        ? h('button', { class: 'tickb', type: 'button', 'aria-pressed': String(n.done), 'aria-label': `Done: ${n.text}`, onclick: () => { n.done = !n.done; redo(); } }, icon(n.done ? 'check' : 'ring', 24))
+        : h('span', { class: 'tickb soon' }, icon('bell', 18)),
+      h('button', { class: 'ntext', type: 'button', onclick: () => openNote(n.id) }, n.time && h('time', null, n.time), h('span', null, n.text)),
+      h('button', { class: 'tickb dots', type: 'button', 'aria-label': `Change ${n.text}`, 'aria-expanded': String(menu === n.id), onclick: () => { menu = menu === n.id ? '' : n.id; dating = ''; redo(); } }, icon('more', 22)),
+      menu === n.id && h('div', { class: 'moves' }, pill('Edit', () => openNote(n.id)),
+        n.day !== dayKey(0) && pill('Today', () => move(n, dayKey(0))), n.day !== dayKey(1) && pill('Tomorrow', () => move(n, dayKey(1))), other(n), bad(n), dateForm(n)));
     const field = h('input', { type: 'text', value: draft, placeholder: 'Add something for today', 'aria-label': 'Add something for today', maxlength: 200,
       autocomplete: 'off', enterkeyhint: 'done', 'data-focus': typing, oninput: () => { draft = field.value; } });
     typing = false;
@@ -2062,25 +2202,20 @@ function openReminders() {
     return [
       sheetTop('Reminders'),
       h('div', { class: 'body rem' },
-        gone && h('p', { class: 'gone', role: 'status' }, h('span', null, `“${gone.text}” deleted.`),
-          h('button', { type: 'button', onclick: () => { state.notes.push(gone); redo(); } }, 'Undo')),
+        said && h('p', { class: 'gone', role: 'status' }, h('span', null, said.text),
+          h('button', { type: 'button', onclick: () => { said.undo(); redo(); } }, 'Undo')),
         late.length > 0 && h('section', null, h('h3', null, 'Not done yet'), late.map(n => h('div', { class: 'late' },
           h('p', { class: 'ltext' }, n.text),
           h('p', { class: 'info' }, `${dayName(n.day)}${n.time ? `, ${n.time}` : ''}. Move it to another day, or delete it?`),
           h('div', { class: 'moves' },
             pill('Today', () => move(n, dayKey(0))), pill('Tomorrow', () => move(n, dayKey(1))), other(n),
             pill('It’s done', () => { n.done = true; n.day = dayKey(0); redo(); }, 'check'),
-            h('button', { class: 'pill bad', type: 'button', onclick: () => drop(n) }, 'Delete'))))),
+            bad(n), dateForm(n))))),
         h('section', null, h('h3', null, 'Today'),
-          today.length ? h('ul', { class: 'tick' }, today.map(n => h('li', { class: n.done ? 'done' : '' },
-            h('button', { class: 'tickb', type: 'button', 'aria-pressed': String(n.done), 'aria-label': `Done: ${n.text}`, onclick: () => { n.done = !n.done; redo(); } }, icon(n.done ? 'check' : 'ring', 24)),
-            h('button', { class: 'ntext', type: 'button', onclick: () => openNote(n.id) }, n.time && h('time', null, n.time), h('span', null, n.text)),
-            h('button', { class: 'tickb dots', type: 'button', 'aria-label': `Change ${n.text}`, 'aria-expanded': String(menu === n.id), onclick: () => { menu = menu === n.id ? '' : n.id; redo(); } }, icon('more', 22)),
-            menu === n.id && h('div', { class: 'moves' }, pill('Edit', () => openNote(n.id)), pill('Tomorrow', () => move(n, dayKey(1))), other(n),
-              h('button', { class: 'pill bad', type: 'button', onclick: () => drop(n) }, 'Delete')))))
+          today.length ? h('ul', { class: 'tick' }, today.map(line))
             : h('p', { class: 'info' }, late.length ? 'Nothing else for today.' : 'Nothing for today yet.'),
           quick),
-        h('p', { class: 'info soon' }, soon ? `Tomorrow: ${plural(soon, 'reminder')}.` : ''),
+        [...coming].map(([d, list]) => h('section', null, h('h3', null, dayName(d)), h('ul', { class: 'tick' }, list.map(line)))),
         h('div', { class: 'acts' }, btn('Add for another day', () => openNote(null, dayKey(1))))),
     ];
   }, { cls: 'remind' });
