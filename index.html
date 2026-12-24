@@ -149,10 +149,19 @@ h2{font-size:30px;line-height:1}
 .queue .gap{right:0;width:56px;height:80px;background:var(--night);border-bottom:2px dashed var(--rail)}
 
 /* library */
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:20px calc(var(--gut) * -1) 0;padding:3px var(--gut)}
-.chips::-webkit-scrollbar{display:none}
-.chips .pill{background:var(--night-2);color:var(--ink-2)}
-.chips .pill[aria-pressed=true]{background:var(--ink);color:var(--night)}
+/* what to show: five equal tiles, and under them how far each game was taken */
+.choices{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:20px}
+.choices button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;color:var(--ink-2);font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+.kinds button{flex-direction:column;gap:5px;height:66px;border-radius:16px;background:var(--night-2);font-size:14px;line-height:1}
+.kinds button[aria-pressed=true]{color:#0c1f1a}
+.kinds [data-key=ps5][aria-pressed=true]{background:#7ea1f5}
+.kinds [data-key=switch][aria-pressed=true]{background:#f27a6e}
+.kinds [data-key=comic][aria-pressed=true]{background:var(--comic)}
+.kinds [data-key=book][aria-pressed=true]{background:var(--book)}
+.kinds [data-key=film][aria-pressed=true]{background:var(--film)}
+.choices.tiers{gap:0;margin-top:10px;border-radius:13px;box-shadow:inset 0 0 0 1px var(--night-3)}
+.tiers button{height:42px;border-radius:13px;font-size:15px}
+.tiers button[aria-pressed=true]{background:var(--night-3);color:var(--ink)}
 .lib .top{align-items:center}
 .look{display:flex;gap:2px;padding:3px;border-radius:23px;background:var(--night-2)}
 .look button{width:42px;height:38px;display:grid;place-items:center;border-radius:19px;color:var(--ink-2)}
@@ -185,9 +194,6 @@ h2{font-size:30px;line-height:1}
 .line time{font-size:14px;color:var(--ink-2);white-space:nowrap}
 a.pill{color:inherit;text-decoration:none}
 a.pill.on{color:var(--lamp-ink)}
-.chips.small{margin-top:10px}
-.chips.small .pill{min-height:40px;font-size:15px;padding:0 14px;background:none;box-shadow:inset 0 0 0 1px var(--rail)}
-.chips.small .pill[aria-pressed=true]{background:var(--night-3);color:var(--ink);box-shadow:none}
 .slot .tag .tier{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-weight:600;font-size:14px}
 .slot .tag .tier.max,.slot .tag .have{color:var(--lamp)}
 .lbx{display:flex;align-items:center;gap:8px;margin-top:22px}
@@ -363,7 +369,7 @@ button:disabled{opacity:.5}
   button.slot:hover .cover,button.row:hover .cover{transform:translateY(-5px)}
   .dim:hover .cover{filter:brightness(.66) saturate(.85)}
   .pill:hover,.btn:hover,.round:hover{filter:brightness(1.13)}
-  .link:hover,.row:hover .go,.tick .dots:hover,.look button:hover{color:var(--ink)}
+  .link:hover,.choices button:not([aria-pressed=true]):hover,.row:hover .go,.tick .dots:hover,.look button:hover{color:var(--ink)}
   .look button[aria-pressed=true]:hover{color:var(--night)}
   .line:hover .name{color:var(--lamp)}
   /* on the grid, the name shows on the edge of the shelf */
@@ -508,12 +514,11 @@ kbd,.lamp{display:none}
   .seek{width:100%;min-height:46px;margin-top:14px;padding:0 16px;border:0;border-radius:14px;background:var(--night);font-size:17px;-webkit-appearance:none;appearance:none}
   .seek::placeholder{color:#8fb3a6;opacity:1}
   .seek:focus-visible{border-radius:14px}
-  .words .chips{flex-wrap:wrap;overflow:visible;gap:7px;margin:18px 0 0;padding:0}
-  .words .chips .pill{min-height:38px;padding:0 13px;gap:7px;font-size:15px;background:rgba(20,52,46,.7)}
-  .words .chips .pill[aria-pressed=true]{background:var(--ink)}
-  .words .chips.small{margin-top:14px;padding-top:14px;border-top:1px solid var(--night-3)}
-  .words .chips.small .pill{min-height:36px;background:none}
-  .words .chips.small .pill[aria-pressed=true]{background:var(--night-3)}
+  .words .choices{gap:6px;margin-top:16px}
+  .words .kinds button{height:62px;border-radius:13px;background:var(--night);font:600 clamp(17px,1.2vw,19px)/1 var(--title)}
+  .words .kinds button:not([aria-pressed=true]):hover{background:#183d35}
+  .words .choices.tiers{gap:0;margin-top:10px}
+  .words .tiers button{height:40px;gap:6px;font:600 clamp(17px,1.2vw,19px)/1 var(--title)}
   .words .look{background:var(--night)}
   .words .none{margin-top:24px}
   .case{min-height:100dvh}
@@ -570,6 +575,7 @@ kbd,.lamp{display:none}
 @media (min-width:900px) and (max-width:1160px){
   .doing .pill:not(.on) svg{display:none}
   .doing .pill{padding:0 13px}
+  .words .tools .pill{padding:0 10px}
 }
 @media (min-width:900px) and (max-height:760px){
   :root{--from:252px}
@@ -1604,23 +1610,15 @@ function tierLine(it) {
   const t = TIERS[it.cat]?.[it.tier];
   return t && h('span', { class: `tier ${it.tier}` }, icon(t.icon, 15), t.name);
 }
-function chips(label, options, now, pick, cls = '') {
-  const row = h('div', { class: `chips ${cls}`, role: 'group', 'aria-label': label }, options.map(([key, name, n, ic]) =>
-    h('button', { class: 'pill', type: 'button', 'aria-pressed': String(now === key), onclick: e => {
-      const x = e.currentTarget.parentNode.scrollLeft;
-      pick(key);
-      const fresh = $(`[aria-label="${label}"]`, view);
-      if (fresh) fresh.scrollLeft = x;
-    } }, ic && icon(ic, 19), n ? `${name} ${n}` : name)));
-  // Once on screen, make sure the chosen one can be seen.
-  queueMicrotask(() => {
-    const on = $('[aria-pressed=true]', row);
-    if (!on || !row.isConnected) return;
-    const a = on.getBoundingClientRect(), b = row.getBoundingClientRect();
-    if (a.left < b.left || a.right > b.right) row.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
-  });
-  return row;
+// A row of equal buttons. Nothing chosen shows everything, so pressing the chosen one again brings everything back.
+function choices(label, options, now, pick, cls) {
+  return h('div', { class: `choices ${cls}`, role: 'group', 'aria-label': label }, options.map(([key, name, ic]) =>
+    h('button', { type: 'button', 'data-key': key, 'aria-pressed': String(now === key), onclick: () => {
+      pick(now === key ? 'all' : key);
+      $(`[aria-label="${label}"] [data-key="${key}"]`, view)?.focus({ preventScroll: true });
+    } }, ic && icon(ic, cls === 'kinds' ? 24 : 17), h('span', null, name))));
 }
+const SHELF = { ps5: 'PS5', switch: 'Switch', comic: 'Comics', book: 'Books', film: 'Films' };
 const addFinished = () => openSearch('library', BACKLOG.includes(filter) ? filter : 'ps5');
 
 function libraryView() {
@@ -1632,8 +1630,7 @@ function libraryView() {
       : h('button', { class: 'round', type: 'button', 'aria-label': 'Add finished', onclick: addFinished }, icon('plus')))),
     wide.matches && some && findBox())];
 
-  out.push(chips('Category', [['all', 'All', count('all')], ...KEYS.map(c => [c, CATS[c].name, count(c), c])], filter,
-    c => { filter = c; level = 'all'; render(); }));
+  out.push(choices('Category', KEYS.map(c => [c, SHELF[c], c]), filter, c => { filter = c; level = 'all'; render(); }, 'kinds'));
 
   const page = (...body) => (wide.matches ? [words(...out), h('div', { class: 'case' }, ...body)] : [...out, ...body]);
   let items = all.filter(x => filter === 'all' || x.cat === filter);
@@ -1641,8 +1638,8 @@ function libraryView() {
   if (tiers && items.length) {
     const has = t => items.filter(x => x.tier === t).length;
     if (level !== 'all' && !has(level)) level = 'all';
-    const some = [...Object.entries(tiers).map(([k, t]) => [k, t.name, has(k), t.icon]), ...(tiers.max ? [['', 'Not set', has('')]] : [])].filter(([, , n]) => n);
-    if (some.length) out.push(chips(tiers.max ? 'Completion' : 'Loved', [['all', 'Any', 0], ...some], level, t => { level = t; render(); }, 'small'));
+    const some = [...Object.entries(tiers).map(([k, t]) => [k, t.name, t.icon]), ...(tiers.max ? [['', 'Not set']] : [])].filter(([k]) => has(k));
+    if (some.length) out.push(choices(tiers.max ? 'Completion' : 'Loved', some, level, t => { level = t; render(); }, 'tiers'));
     if (level !== 'all') items = items.filter(x => x.tier === level);
   }
   if (filter === 'film') out.push(letterboxdPart());
