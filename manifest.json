@@ -1,7 +1,7 @@
 {
   "name": "Nightstand",
   "short_name": "Nightstand",
-  "description": "What you're playing, reading and watching, and the two you'll pick up tomorrow.",
+  "description": "What you're playing, reading and watching, and what you'll pick up tomorrow.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

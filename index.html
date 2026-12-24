@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Nightstand</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="What you're playing, reading and watching, and the two you'll pick up tomorrow.">
+<meta name="description" content="What you're playing, reading and watching, and what you'll pick up tomorrow.">
 <meta name="theme-color" content="#14342e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -103,11 +103,14 @@ h2{font-size:30px;line-height:1}
 
 .duo{--n:2;--h:clamp(168px,25dvh,228px);margin-top:34px}
 .duo .tag .name{font-size:25px}
+.trio{--n:3;--h:clamp(142px,21dvh,190px)}
+.trio .tag .name{font-size:20px}
 .pill{
   display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;
   background:var(--night-3);font-weight:600;font-size:16px;white-space:nowrap;
 }
 .duo .pill{margin-top:12px}
+.trio .pill{padding:0 14px;gap:6px;font-size:15px}
 .pill.on{background:var(--lamp);color:var(--lamp-ink)}
 
 .tmr{--h:clamp(118px,19dvh,168px)}
@@ -116,9 +119,11 @@ h2{font-size:30px;line-height:1}
 .tmr .two{--n:2;padding:0 calc((100% - 28px) / 6 - 3px)}
 .tmr .two::before{left:calc(var(--gut) * -1);right:calc(var(--gut) * -1)}
 .count{display:flex;align-items:center;gap:14px;margin-top:30px;padding-top:18px;border-top:1px solid var(--night-3)}
-.bulbs{display:flex;gap:7px}
+.bulbs{display:flex;align-items:center;gap:7px}
 .bulbs i{width:17px;height:17px;border-radius:50%;border:2px solid var(--rail);transition:background .3s,box-shadow .3s,border-color .3s}
 .bulbs i.on{background:var(--lamp);border-color:var(--lamp);box-shadow:0 0 14px rgba(255,216,119,.75)}
+.bulbs i.read{display:grid;place-items:center;width:30px;height:26px;margin-left:3px;border-radius:9px;color:var(--ink-2)}
+.bulbs i.on.read{color:var(--lamp-ink)}
 .count p{min-width:0;text-wrap:pretty}
 @keyframes no{25%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
 .no{animation:no .22s ease 2}
@@ -148,10 +153,32 @@ h2{font-size:30px;line-height:1}
 .chips::-webkit-scrollbar{display:none}
 .chips .pill{background:var(--night-2);color:var(--ink-2)}
 .chips .pill[aria-pressed=true]{background:var(--ink);color:var(--night)}
-.lib .sec h2{font-size:24px;color:var(--ink-2);font-weight:400}
-.lib .shelf{--h:142px;margin-top:20px}
-.lib .shelf + .shelf{margin-top:28px}
-.lib .tag .name{margin-top:0}
+.lib .top{align-items:center}
+.look{display:flex;gap:2px;padding:3px;border-radius:23px;background:var(--night-2)}
+.look button{width:42px;height:38px;display:grid;place-items:center;border-radius:19px;color:var(--ink-2)}
+.look button[aria-pressed=true]{background:var(--ink);color:var(--night)}
+/* the grid: a bookcase. One background draws every shelf, with its edge and its shadow */
+.wall{
+  --h:150px;--lip:11px;--air:26px;--edge:calc(var(--h) + var(--lip));
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:var(--h);gap:calc(var(--lip) + var(--air)) 14px;
+  margin:26px calc(var(--gut) * -1) 0;padding:0 var(--gut) calc(var(--lip) + 16px);
+  background:repeating-linear-gradient(transparent 0 var(--h),var(--rail) var(--h) calc(var(--h) + 4px),var(--night-2) calc(var(--h) + 4px) var(--edge),rgba(3,18,14,.42) var(--edge),rgba(3,18,14,0) calc(var(--edge) + 14px) calc(var(--edge) + var(--air)));
+}
+.wall .slot{grid-template-rows:var(--h)}
+.medal{position:absolute;z-index:1;bottom:5px;right:5px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--lamp);color:var(--lamp-ink);box-shadow:0 2px 6px rgba(3,18,14,.5)}
+.cap{display:none}
+/* the list */
+.az{list-style:none;padding:0;margin-top:14px}
+.az li + li{border-top:1px solid var(--night-3)}
+.line{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:80px;padding:9px 0}
+.thumb{--h:62px;height:62px;display:flex;align-items:center;justify-content:center}
+.thumb .cover{box-shadow:0 3px 8px rgba(3,18,14,.4)}
+.line .name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:22px;line-height:1.02;overflow-wrap:anywhere}
+.meta{display:flex;align-items:center;gap:4px 12px;margin-top:4px;font-size:14px;line-height:1.25;color:var(--ink-2)}
+.meta .of{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.meta .tier{display:inline-flex;flex:none;align-items:center;gap:4px;font-weight:600}
+.meta .tier.max{color:var(--lamp)}
+.line time{font-size:14px;color:var(--ink-2);white-space:nowrap}
 a.pill{color:inherit;text-decoration:none}
 a.pill.on{color:var(--lamp-ink)}
 .chips.small{margin-top:10px}
@@ -196,7 +223,18 @@ a.pill.on{color:var(--lamp-ink)}
 .picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 .picker:focus-within{outline:3px solid var(--lamp);outline-offset:3px}
 .tick{list-style:none;padding:0;margin-top:4px}
-.tick li{display:flex;align-items:flex-start;gap:4px}
+.tick li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 4px}
+.tick li > .moves{width:100%;margin:0 0 14px;padding-left:48px}
+.tick .dots{color:var(--ink-2)}
+.tick .dots[aria-expanded=true]{color:var(--ink)}
+.quick{display:flex;gap:8px;margin-top:12px}
+.quick input{flex:1;min-width:0;min-height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--night);font-size:17px;-webkit-appearance:none;appearance:none}
+.quick input::placeholder{color:#7fa496;opacity:1}
+.quick .pill{min-height:48px;border-radius:14px}
+.gone{display:flex;align-items:center;gap:6px;margin-bottom:10px;padding:2px 6px 2px 16px;border-radius:14px;background:var(--night-3);font-size:16px}
+.gone span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gone button{min-height:44px;padding:0 12px;font-weight:600;color:var(--lamp)}
+.round.bell.none-yet{color:var(--ink-2)}
 .tick li + li{border-top:1px solid var(--night-3)}
 .tickb{flex:none;width:44px;height:50px;display:grid;place-items:center;color:var(--lamp)}
 .ntext{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;min-height:50px;padding:13px 0;text-align:left;line-height:1.3;overflow-wrap:anywhere}
@@ -287,6 +325,7 @@ input:focus-visible{outline-width:2px;outline-offset:0;border-radius:14px}
 .found .tag span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .load .cover{animation:pulse 1.1s ease-in-out infinite alternate}
 @keyframes pulse{to{opacity:.45}}
+.more{grid-column:1/-1;justify-self:center;margin-top:4px}
 .own{margin-top:22px}
 
 .toast{
@@ -306,7 +345,7 @@ input:focus-visible{outline-width:2px;outline-offset:0;border-radius:14px}
 @keyframes lamp{0%{opacity:0}18%{opacity:.75}30%{opacity:.25}100%{opacity:1}}
 @keyframes leave{to{opacity:0;visibility:hidden}}
 
-@media (min-width:500px){.found{grid-template-columns:repeat(4,minmax(0,1fr))}.lib .shelf{--n:4}}
+@media (min-width:500px){.found{grid-template-columns:repeat(4,minmax(0,1fr))}.wall{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
 @media (prefers-reduced-motion:reduce){.opening{animation-delay:.9s!important}*,*::before,*::after,::backdrop{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .bad{color:var(--alert)!important}
@@ -319,7 +358,15 @@ button:disabled{opacity:.5}
   button.slot:hover .cover,button.row:hover .cover{transform:translateY(-5px)}
   .dim:hover .cover{filter:brightness(.66) saturate(.85)}
   .pill:hover,.btn:hover,.round:hover{filter:brightness(1.13)}
-  .link:hover,.row:hover .go{color:var(--ink)}
+  .link:hover,.row:hover .go,.tick .dots:hover,.look button:hover{color:var(--ink)}
+  .look button[aria-pressed=true]:hover{color:var(--night)}
+  .line:hover .name{color:var(--lamp)}
+  /* on the grid, the name shows on the edge of the shelf */
+  .wall .cap{
+    display:block;position:absolute;z-index:3;top:calc(100% + 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(260px,70vw);padding:3px 10px;border-radius:5px;
+    background:var(--ink);color:var(--night);font:700 18px/1.1 var(--title);text-align:center;opacity:0;pointer-events:none;transition:opacity .15s;
+  }
+  .wall .slot:hover .cap,.wall .slot:focus-visible .cap{opacity:1}
 }
 
 /* on a computer */
@@ -391,6 +438,7 @@ kbd{display:none}
   .tmr .top{flex-wrap:wrap}
   .tmr .count{margin:0;padding:0;border:0;font-size:20px}
   .bulbs i{width:22px;height:22px}
+  .bulbs i.read{width:36px;height:30px}
 
   .wis .queue{width:min(90%, calc(var(--h) * .92));height:100%}
   .wis .queue>*{bottom:0}
@@ -404,10 +452,11 @@ kbd{display:none}
   .seek{margin-left:auto;width:min(320px,30vw);min-height:46px;padding:0 18px;border:0;border-radius:23px;background:var(--night-2);font-size:17px;-webkit-appearance:none;appearance:none}
   .seek::placeholder{color:var(--ink-2);opacity:1}
   .seek:focus-visible{border-radius:23px}
-  .wall{padding-bottom:24px}
-  .lib .shelf{--h:190px;margin-top:62px}
-  .lib .shelf + .shelf{margin-top:58px}
-  .when{position:absolute;left:0;top:-38px;white-space:nowrap;font:400 24px/1 var(--title);color:var(--ink-2)}
+  .wall{--h:196px;--lip:13px;--air:34px;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));column-gap:20px;margin-top:34px}
+  .az{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:48px;margin-top:22px}
+  .az li,.az li + li{border:0;border-bottom:1px solid var(--night-3)}
+  .line{min-height:88px}
+  .line .name{font-size:24px}
   .seg.cats{margin:6px 28px 10px}
 
   dialog{inset:0;margin:auto;width:520px;max-width:calc(100vw - 48px);height:fit-content;max-height:90vh;border-radius:24px;box-shadow:0 30px 90px rgba(3,18,14,.7)}
@@ -511,7 +560,7 @@ kbd{display:none}
 
 /* Settings you may want to change */
 const STORE_COUNTRY = 'it';   // Apple Books catalogue used for book and comic covers
-const LOCAL_WIKI = 'it';      // also understand film titles typed in this language
+const LOCAL_WIKI = 'it';      // also understand titles typed in this language ('' to switch it off)
 const DAY_STARTS_AT = 4;      // a new day begins at 4:00, so late evenings still count as today
 
 const CATS = {
@@ -524,8 +573,8 @@ const CATS = {
 const KEYS = Object.keys(CATS);
 const BACKLOG = KEYS.filter(c => c !== 'film');
 const HINT = {
-  ps5: 'Title, studio, series or creator', switch: 'Title, studio, series or creator',
-  comic: 'Title or author', book: 'Title or author', film: 'Title, director or actor',
+  ps5: 'Title (English or Italian), studio…', switch: 'Title (English or Italian), studio…',
+  comic: 'Title (English or Italian), author', book: 'Title (English or Italian), author', film: 'Title (English or Italian), actor…',
 };   // films already finished live on Letterboxd
 
 // How far a game was taken. Each console uses its own word for "everything done".
@@ -574,6 +623,8 @@ const PATHS = {
   ring: '<circle cx="12" cy="12" r="7.500"/>',
   close: '<path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/>',
   more: '<path d="M5.500 12v.01M12 12v.01M18.500 12v.01"/>',
+  grid: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.200"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.200"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.200"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.200"/>',
+  list: '<path d="M9.500 6.500H20M9.500 12H20M9.500 17.500H20M4.800 6.500v.01M4.800 12v.01M4.800 17.500v.01"/>',
   go: '<path d="m9.500 5.500 6.500 6.500-6.500 6.500"/>',
 };
 function icon(name, size = 24) {
@@ -596,7 +647,6 @@ const fromKey = k => { const [y, m, d] = k.split('-').map(Number); return new Da
 const weekday = d => d.toLocaleDateString('en-GB', { weekday: 'long' });
 const dayMonth = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 const fullDate = k => fromKey(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const monthYear = k => fromKey(k).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 
 /* ---------- saved data ---------- */
 
@@ -637,7 +687,7 @@ function cleanState(raw) {
     const stay = {};
     for (const [c, x] of Object.entries(p.stay || {})) if (CATS[c] && typeof x?.id === 'string')
       stay[c] = { id: x.id, next: typeof x.next === 'string' ? x.next : '', lit: !!x.lit, done: !!x.done };
-    out.plans[k] = { picks: ids(p.picks).slice(0, 2), done: ids(p.done), stay };
+    out.plans[k] = { picks: ids(p.picks).slice(0, 3), done: ids(p.done), stay };
   }
   if (Array.isArray(raw.notes)) out.notes = raw.notes.map(cleanNote).filter(Boolean).slice(0, 500);
   out.letterboxd = letterboxdLink(raw.letterboxd);
@@ -686,6 +736,11 @@ function tidy() {
 }
 const plan = offset => state.plans[dayKey(offset)] || { picks: [], done: [], stay: {} };
 const dayPlan = offset => { const k = dayKey(offset); return state.plans[k] || (state.plans[k] = { picks: [], done: [], stay: {} }); };
+// A day holds two titles of any kind, plus one to read: a book or a comic.
+const toRead = it => it.cat === 'book' || it.cat === 'comic';
+const hasRoom = (ids, it) => ids.length < 3 && (toRead(it) || ids.map(findItem).filter(x => x && !toRead(x)).length < 2);
+const listed = names => (names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+const pickedNames = offset => listed(plan(offset).picks.map(id => findItem(id).title));
 // What was finished today keeps its place on Today until the day ends.
 const stayed = c => { const x = plan(0).stay?.[c]; return x && state.library.find(y => y.id === x.id); };
 
@@ -748,10 +803,15 @@ async function keepCoversOffline() {
   } catch { /* not essential */ }
 }
 
-/* ---------- finding covers ---------- */
+/* ---------- finding titles and covers ----------
+   Every search asks several catalogues at the same time.
+   English Wikipedia gives the names to show. Italian Wikipedia understands Italian titles and knows
+   which English page is the same work, so "Il nome della rosa" finds The Name of the Rose.
+   AniList, Apple Books, Open Library and the PC stores add what Wikipedia doesn't have.
+   A title that has no English version keeps its Italian name. */
 
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const bare = s => s.replace(/\s*\((?:[^()]*\b(?:film|video ?game|videogioco|game|comics?|comic book|graphic novel|manga|novel|\d{4})\b[^()]*)\)\s*$/i, '');
+const bare = s => s.replace(/\s*\((?:[^()]*\b(?:film|video ?game|videogioco|game|comics?|comic book|comic strip|graphic novel|manga|manhwa|webtoon|novel|novella|novels|book|short story|character|magazine|series|romanzo|racconto|saggio|libro|fumetto|personaggio|rivista|serie|\d{4})\b[^()]*)\)\s*$/i, '');
 
 async function getJSON(url, signal, opts = {}, wait = 9000) {
   const ctl = new AbortController();
@@ -765,13 +825,23 @@ async function getJSON(url, signal, opts = {}, wait = 9000) {
   } finally { clearTimeout(t); signal.removeEventListener('abort', stop); }
 }
 
-async function wiki(lang, params, signal) {
+async function wikiQuery(lang, params, signal) {
   const q = new URLSearchParams({
     action: 'query', format: 'json', formatversion: 2, origin: '*',
     prop: 'pageimages|description', piprop: 'thumbnail', pithumbsize: 500, pilicense: 'any', pilimit: 50, ...params,
   });
-  const d = await getJSON(`https://${lang}.wikipedia.org/w/api.php?${q}`, signal);
-  return (d.query?.pages || []).sort((a, b) => (a.index || 0) - (b.index || 0));
+  return (await getJSON(`https://${lang}.wikipedia.org/w/api.php?${q}`, signal)).query || {};
+}
+const wiki = async (lang, params, signal) => ((await wikiQuery(lang, params, signal)).pages || []).sort((a, b) => (a.index || 0) - (b.index || 0));
+// Reads pages by title, 50 at a time, and returns a way to look one up (redirects included).
+async function wikiPages(lang, titles, signal, params = {}) {
+  const all = [...new Set(titles)], pages = new Map(), moved = new Map(), jobs = [];
+  for (let i = 0; i < all.length; i += 50) jobs.push(wikiQuery(lang, { titles: all.slice(i, i + 50).join('|'), redirects: 1, ...params }, signal));
+  for (const d of await Promise.all(jobs)) {
+    for (const p of d.pages || []) if (!p.missing) pages.set(p.title, p);
+    for (const m of [...(d.normalized || []), ...(d.redirects || [])]) moved.set(m.from, m.to);
+  }
+  return t => { for (let i = 0; i < 3 && !pages.has(t) && moved.has(t); i++) t = moved.get(t); return pages.get(t); };
 }
 const fromWiki = p => ({
   title: bare(p.title), sub: p.description || '', page: p.title,
@@ -780,121 +850,273 @@ const fromWiki = p => ({
 });
 const plainQuery = q => q.replace(/["~*?\\|()[\]{}<>:!]/g, ' ').replace(/(^|\s)-+/g, ' ').replace(/\s+/g, ' ').trim();
 
-async function wikiFind(q, filter, signal, limit = 20) {
-  let hits = await wiki('en', { generator: 'search', gsrsearch: `${q} ${filter}`, gsrlimit: limit }, signal);
-  // Half-typed last word: try again as a prefix.
-  if (!hits.some(p => covers(p.title, q)) && /[\p{L}\p{N}]{3,}$/u.test(q))
-    hits = hits.concat(await wiki('en', { generator: 'search', gsrsearch: `${q}* ${filter}`, gsrlimit: 10 }, signal));
-  return hits.map(fromWiki);
-}
-// does the title contain every word that was typed?
+// Does the title contain every word that was typed? "spiderman", "baldurs gate" and "final fantasy 7" count too.
+const ROMAN = { ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10', xi: '11', xii: '12', xiii: '13', xiv: '14', xv: '15', xvi: '16' };
+const digits = s => s.split(' ').map(w => ROMAN[w] || w).join(' ');
 function covers(title, q) {
-  const t = ' ' + norm(title);
-  return norm(q).split(' ').every(w => t.includes(' ' + w));
+  const a = norm(title), t = ` ${a} ${norm(title.replace(/['\u2019\u2010-]/g, ''))} ${digits(a)} `;
+  const all = norm(q).split(' '), words = all.filter(w => !/^(e|ed|and)$/.test(w));
+  return (words.length ? words : all).every(w => t.includes(' ' + w) || (ROMAN[w] && t.includes(` ${ROMAN[w]} `)));
 }
+// "The Witcher" and "Witcher", "Persona 5" and "Persona V" are the same name
+const key = s => digits(norm(s).replace(/^(the|a|an|il|lo|la|i|gli|le|l|un|uno|una) (?=.)/, ''));
+const namesOf = x => [x.title, ...(x.alt || [])];
+const named = (x, q) => namesOf(x).some(t => covers(t, q));
+const isExactly = (x, q) => namesOf(x).some(t => key(t) === key(q));
 
-const GAME = 'hastemplate:"Infobox video game"';
-const PLATFORM = {
-  ps5: 'incategory:"PlayStation 5 games"',
-  switch: 'incategory:"Nintendo Switch games|Nintendo Switch 2 games"',
+// The info box on a Wikipedia page tells what the page is about.
+const has = t => `hastemplate:"${t}"`;
+const kindOf = cat => (cat === 'ps5' || cat === 'switch' ? 'game' : cat);
+const BOX = {
+  game: has('Infobox video game'),
+  film: has('Infobox film'),
+  book: has('Infobox book|Infobox book series|Infobox short story'),
+  comic: has('Infobox comic book title|Infobox graphic novel|Infobox comics character|Infobox comics character and title|Infobox comic strip|Infobox comics story arc|Infobox comics meta series|Infobox comics organization|Infobox animanga/Print'),
 };
+const LOCAL_BOX = { game: 'Videogioco', film: 'Film', book: 'Libro', comic: 'Fumetto e animazione' };   // the same on LOCAL_WIKI
+const localName = t => t.replace(/ \([^()]*\)$/, '');   // there, what is in brackets is never part of the title
+const PLATFORM = { ps5: ['PlayStation 5 games', 'PlayStation 4 games'], switch: ['Nintendo Switch games', 'Nintendo Switch 2 games'] };
+// Cartoons, films and unrelated characters share their info box with comics, and are left out of them.
+const COMIC = /\b(comics?|manga|manhwa|manhua|graphic novels?|webtoon|fumett\w+|superhero\w*|supereroe|strip|strisce)\b/i;
+const onScreen = (page, about) => /\([^()]*\b(tv|television|film|anime|serie animata|serie televisiva|video ?game|videogioco)\b[^()]*\)$/i.test(page)
+  || (s => /\b(tv|television|animat\w+|anime|film|oav|ova|video ?game|serie televisiva|animazione)\b/i.test(s) && !COMIC.test(s))(about.split(/\b(?:based on|adapted|basat[ao]|tratt[ao]|con protagonista)\b/i)[0]);
 
-async function games(cat, q, signal) {
-  const [own, any] = await Promise.allSettled([
-    wiki('en', { generator: 'search', gsrsearch: `${q} ${GAME} ${PLATFORM[cat]}`, gsrlimit: 20 }, signal).then(a => a.map(fromWiki)),
-    wikiFind(q, GAME, signal),
-  ]);
-  if (own.status === 'rejected' && any.status === 'rejected') throw any.reason;
-  return [...(own.value || []).map(x => ({ ...x, bonus: 1 })), ...(any.value || [])];
+async function enWiki(cat, q, signal, extra = '') {
+  const pages = await wiki('en', {
+    generator: 'search', gsrsearch: `${q} ${BOX[kindOf(cat)]} ${extra}`.trim(), gsrlimit: 50,
+    prop: 'pageimages|description|langlinks', lllang: LOCAL_WIKI || 'it', lllimit: 'max',
+  }, signal);
+  return pages.map(p => {
+    const other = p.langlinks?.[0]?.title;
+    return { ...fromWiki(p), alt: other ? [localName(other)] : [] };
+  });
+}
+// Searches with Italian words, then swaps each result for its English page.
+async function localWiki(cat, q, signal) {
+  if (!LOCAL_WIKI) return [];
+  const comic = cat === 'comic', box = LOCAL_BOX[kindOf(cat)];
+  const pages = (await wiki(LOCAL_WIKI, {
+    generator: 'search', gsrsearch: `${q} ${has(comic ? box + '|Personaggio' : box)}`, gsrlimit: 40,
+    prop: 'pageimages|description|langlinks|templates', lllang: 'en', lllimit: 'max', tltemplates: 'Template:' + box, tllimit: 'max',
+  }, signal)).filter(p => !comic || (p.templates || COMIC.test(p.description || '') || /Marvel|DC Comics|Disney/.test(p.description || '')) && !onScreen(p.title, p.description || ''));
+  const link = p => p.langlinks?.[0]?.title.split('#')[0], names = pages.map(link).filter(Boolean);
+  const cats = PLATFORM[cat]?.map(c => 'Category:' + c).join('|');
+  const en = names.length ? await wikiPages('en', names, signal, cats && { prop: 'pageimages|description|categories', clcategories: cats, cllimit: 'max' }).catch(() => () => null) : null;
+  return pages.map(p => {
+    const mine = { ...fromWiki(p), title: localName(p.title) }, name = link(p);
+    if (!name) return { ...mine, page: `${LOCAL_WIKI}:${p.title}` };
+    const e = en(name), many = /\(disambiguation\)$/.test(e?.title || name);   // one page there, several here
+    const x = e && !many ? fromWiki(e) : { ...mine, title: many ? localName(e?.title || name) : bare(name), sub: '', page: name };
+    return { ...x, cover: x.cover || mine.cover, ar: x.cover ? x.ar : mine.ar, alt: [mine.title], bonus: e?.categories ? 1 : 0 };
+  });
+}
+async function wikis(cat, q, signal) {
+  const tell = `incategory:"${PLATFORM[cat]?.join('|')}"`;
+  const got = await Promise.allSettled([PLATFORM[cat] ? enWiki(cat, q, signal, tell).then(a => a.map(x => ({ ...x, bonus: 1 }))) : [], enWiki(cat, q, signal), localWiki(cat, q, signal)]);
+  let list = got.flatMap(r => r.value || []);
+  if (got[1].status === 'rejected' && got[2].status === 'rejected') throw got[1].reason;
+  const again = async words => { list = list.concat(...(await Promise.allSettled([enWiki(cat, words, signal), localWiki(cat, words, signal)])).map(r => r.value || [])); };
+  // Half-typed last word: try again as a prefix. Still nothing: allow for a spelling mistake.
+  if (!list.some(x => named(x, q)) && /[\p{L}\p{N}]{3,}$/u.test(q)) await again(q + '*');
+  if (!list.length && q.length > 4) await again(q.split(' ').map(w => (w.length > 3 ? w + '~' : w)).join(' '));
+  if (cat === 'comic') list = list.filter(x => !onScreen(x.page, x.sub));
+  const byPage = new Map();                  // the same page found in both languages
+  for (const x of list) {
+    const y = byPage.get(x.page);
+    if (y) { y.alt = [...new Set([...(y.alt || []), ...(x.alt || [])])]; y.bonus = Math.max(y.bonus || 0, x.bonus || 0); } else byPage.set(x.page, x);
+  }
+  list = [...byPage.values()];
+  list.partial = got.some(r => r.status === 'rejected');
+  return list;
 }
 
-async function films(q, signal) {
-  const local = async () => {
-    const pages = await wiki(LOCAL_WIKI, {
-      generator: 'search', gsrsearch: `${q} hastemplate:"Film"`, gsrlimit: 6,
-      prop: 'pageimages|description|langlinks', lllang: 'en', lllimit: 50,
-    }, signal);
-    const good = pages.filter(p => covers(p.title, q));
-    const names = good.map(p => p.langlinks?.[0]?.title).filter(Boolean);
-    if (!names.length) return good.map(fromWiki);
-    const en = new Map((await wiki('en', { titles: names.join('|'), redirects: 1 }, signal)).map(p => [p.title, p]));
-    return good.map(p => {
-      const mine = fromWiki(p), e = en.get(p.langlinks?.[0]?.title);
-      return e?.thumbnail ? { ...fromWiki(e), title: mine.title } : mine;
-    });
-  };
-  const [en, it] = await Promise.allSettled([wikiFind(q, 'hastemplate:"Infobox film"', signal), LOCAL_WIKI ? local() : []]);
-  if (en.status === 'rejected' && it.status === 'rejected') throw en.reason;
-  // Same film found under both titles: keep the name that matches what was typed.
-  const a = en.value || [], b = it.value || [];
-  const seen = new Set(a.filter(x => covers(x.title, q)).map(x => x.page));
-  const local2 = b.filter(x => !seen.has(x.page));
-  const taken = new Set(local2.map(x => x.page));
-  return [...a.filter(x => !taken.has(x.page)), ...local2];
+/* the other catalogues */
+
+const NOT_A_GAME = /\b(soundtracks?|ost|artbook|art book|dlc|season pass|expansion pass|bundle|upgrade|pack|demo|wallpapers?|costumes?|skins?|supporter|collector.?s|playtest)\b/i;
+const EDITION = /(?:\s*[:\-\u2013]\s*[^:\-\u2013]*\bedition|\s+(?:(?:digital|super|deluxe|gold|ultimate|standard|complete|premium|definitive|special|enhanced|anniversary|goty)\s*)+(?:edition)?)\s*$/i;
+// PC stores know the small games that have no Wikipedia page. The upright covers come from Steam.
+async function pcGames(q, signal) {
+  const d = await getJSON(`https://www.cheapshark.com/api/1.0/games?${new URLSearchParams({ title: q, limit: 40 })}`, signal, {}, 4000);
+  return d.filter(g => g.external && (!NOT_A_GAME.test(g.external) || NOT_A_GAME.test(q))).map(g => ({
+    title: g.external.replace(/\s*\((epic|steam|gog|pc|windows|mac)[^()]*\)/gi, '').replace(/\s+/g, ' ').trim(), sub: '', page: 'pc' + g.gameID, extra: true,
+    cover: g.steamAppID ? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.steamAppID}/library_600x900.jpg` : /^https:/.test(g.thumb) ? g.thumb : '',
+  }));
 }
 
-async function appleBooks(q, wantComics, signal) {
-  const p = new URLSearchParams({ term: q, media: 'ebook', entity: 'ebook', country: STORE_COUNTRY, limit: 30 });
-  const d = await getJSON(`https://itunes.apple.com/search?${p}`, signal);
+// Notes for students and the like, unless that is what was typed.
+const ABOUT_A_BOOK = /\b(study guide|summary|supersummary|bookrags|sparknotes|cliffsnotes|litcharts|workbook|analisi del libro|riassunto|lesson plans?|unauthorized|quiz|trivia)\b/i;
+async function appleBooks(q, wantComics, signal, country = STORE_COUNTRY) {
+  const p = new URLSearchParams({ term: q, media: 'ebook', entity: 'ebook', country, limit: 100 });
+  const d = await getJSON(`https://itunes.apple.com/search?${p}`, signal, {}, 6000);
   return d.results
-    .filter(r => r.trackName && r.artworkUrl100 && /fumett|manga|comic|graphic/i.test((r.genres || []).join(' ')) === wantComics)
+    .filter(r => {
+      const genres = (r.genres || []).join(' ');
+      return r.trackName && r.artworkUrl100 && /fumett|manga|comic|graphic/i.test(genres) === wantComics && !/eroti/i.test(genres)
+        && (!ABOUT_A_BOOK.test(`${r.trackName} ${r.artistName}`) || ABOUT_A_BOOK.test(q));
+    })
     .map(r => ({
-      title: r.trackName, sub: r.artistName || '', page: r.trackId,
+      title: r.trackName, sub: r.artistName || '', page: 'ap' + r.trackId, extra: true,
       cover: r.artworkUrl100.replace(/\/[^/]+$/, '/600x600bb.jpg'),
       small: r.artworkUrl100.replace(/\/[^/]+$/, '/300x300bb.jpg'),
     }));
 }
-async function openLibrary(q, signal) {
-  const p = new URLSearchParams({ q, limit: 12, fields: 'key,title,author_name,cover_i,first_publish_year' });
-  const d = await getJSON(`https://openlibrary.org/search.json?${p}`, signal);
-  return d.docs.filter(r => r.cover_i).map(r => ({
-    title: r.title, sub: [r.author_name?.[0], r.first_publish_year].filter(Boolean).join(', '), page: r.key,
-    cover: `https://covers.openlibrary.org/b/id/${r.cover_i}-L.jpg`,
-    small: `https://covers.openlibrary.org/b/id/${r.cover_i}-M.jpg`,
-  }));
+// Open Library knows every edition of a book, so a translated title leads to the English one.
+async function openLibrary(q, wantComics, signal) {
+  const ask = (words, limit, fields) => getJSON(`https://openlibrary.org/search.json?${new URLSearchParams({ q: words, limit, lang: 'en', fields })}`, signal, {}, 12000).then(d => d.docs);
+  const docs = (await ask(wantComics ? `${q} subject:(comics OR "graphic novels" OR manga OR fumetti OR "comic books")` : q, 40, 'key,title,author_name,cover_i,first_publish_year,language'))
+    .filter(r => r.title && r.cover_i && (!ABOUT_A_BOOK.test(r.title) || ABOUT_A_BOOK.test(q)));
+  const plain = t => t.replace(/\s*\([^()]*\)\s*$/, '') || t;
+  const also = docs.filter(r => r.language?.length > 1 && r.language.includes('eng')).slice(0, 15), english = new Map();
+  if (also.length) for (const r of await ask(`key:(${also.map(r => r.key).join(' OR ')}) language:eng`, 15, 'key,editions,editions.title,editions.language').catch(() => [])) {
+    const e = r.editions?.docs?.[0];
+    if (e?.language?.includes('eng')) english.set(r.key, plain(e.title));
+  }
+  return docs.map(r => {
+    const own = plain(r.title), en = english.get(r.key), title = en && norm(en) !== norm(own) ? en : own;
+    const x = { title, alt: title === own ? [] : [own], english: !!en, page: r.key, extra: true,
+      sub: [r.author_name?.[0], r.first_publish_year].filter(Boolean).join(', '),
+      cover: `https://covers.openlibrary.org/b/id/${r.cover_i}-L.jpg`, small: `https://covers.openlibrary.org/b/id/${r.cover_i}-M.jpg` };
+    // A much translated book found by a precise search: what was typed is its name in some language.
+    if (q.includes(' ') && docs.length < 30 && r.language?.length > 2 && !covers(`${title} ${own} ${x.sub}`, q)) x.alt.push(q);
+    return x;
+  });
+}
+async function aniList(query, s, signal) {
+  return (await getJSON('https://graphql.anilist.co', signal, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query, variables: { s } }),
+  }, 7000)).data.Page;
 }
 async function manga(q, signal) {
-  const query = 'query($s:String){Page(perPage:6){media(search:$s,type:MANGA,isAdult:false){id format title{romaji english} coverImage{extraLarge} startDate{year}}}}';
-  const d = await getJSON('https://graphql.anilist.co', signal, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query, variables: { s: q } }),
-  });
-  return d.data.Page.media.filter(m => m.format !== 'NOVEL').map(m => ({
+  const d = await aniList('query($s:String){Page(perPage:30){media(search:$s,type:MANGA,isAdult:false){id format synonyms title{romaji english} coverImage{extraLarge large} startDate{year}}}}', q, signal);
+  return d.media.filter(m => m.format !== 'NOVEL').map(m => ({
     title: m.title.english || m.title.romaji, sub: ['Manga', m.startDate.year].filter(Boolean).join(', '),
-    page: 'al' + m.id, cover: m.coverImage.extraLarge, alt: m.title.romaji,
+    page: 'al' + m.id, cover: m.coverImage.extraLarge, small: m.coverImage.large, alt: [m.title.romaji, ...(m.synonyms || [])].filter(Boolean),
   }));
 }
 
-async function searchAll(cat, raw, signal) {
-  const q = plainQuery(raw);
-  if (!q) return [];
-  let list;
-  if (cat === 'ps5' || cat === 'switch') list = await games(cat, q, signal);
-  else if (cat === 'film') list = await films(q, signal);
-  else {
-    const jobs = cat === 'book'
-      ? [appleBooks(q, false, signal), openLibrary(q, signal)]
-      : [manga(q, signal), wiki('en', { generator: 'search', gsrsearch: `${q} hastemplate:"Infobox comic book title"`, gsrlimit: 6 }, signal).then(a => a.map(fromWiki)), appleBooks(q, true, signal)];
-    const got = await Promise.allSettled(jobs);
-    if (got.every(r => r.status === 'rejected')) throw got[0].reason;
-    list = got.flatMap(r => r.value || []);
+/* Italian names to English ones */
+
+// "Il nome della rosa (Nuova edizione)" and "L'attacco dei giganti 12", split into name and volume
+function volume(title) {
+  const t = title.replace(/\s*\([^()]*\)\s*$/, '').replace(/[\s.,:\-\u2013\u2014]+(nuova |prima |nuovissima )?ediz(ione|\.)(?=\s|$).*$/i, '') || title;
+  const m = t.match(/^(.*?\S)[\s:,.\-\u2013\u2014#(]*?(?:\b(?:vol(?:ume)?|n|tomo)\b\.?|#)?\s*(\d{1,3})\)?$/i);
+  return m && /\p{L}/u.test(m[1]) ? [t, m[1], m[2]] : [t, t, ''];
+}
+// "1980 novel by Umberto Eco" can't be a book by somebody else. Names are compared loosely: Dostoevsky, Dostoevskij.
+const by = (about, author) => {
+  if (!author || !/\b(?:by|di|da) (?=\p{Lu})/u.test(about)) return true;
+  const known = norm(about).split(' ');
+  return norm(author).split(' ').some(w => w.length > 2 && known.some(k => k === w || (w.length > 4 && k.slice(0, 5) === w.slice(0, 5))));
+};
+// Shops sell Italian editions under Italian titles: show them under the English one when there is one.
+async function inEnglish(cat, shop, known, signal) {
+  const en = new Map();
+  const learn = (name, title, about) => { const k = norm(name); if (k && k !== norm(title) && !en.has(k)) en.set(k, { title, about }); };
+  for (const x of known) for (const a of x.alt || []) learn(a, x.title, x.sub);
+  const find = x => {
+    const [whole, name, n] = volume(x.title), a = en.get(norm(whole)), b = n && en.get(norm(name)), author = cat === 'book' ? x.sub : '';
+    return a && by(a.about, author) ? a.title : b && by(b.about, author) ? `${b.title} ${n}` : '';
+  };
+  const todo = new Map();                    // name: the pages it may have on LOCAL_WIKI
+  for (const x of shop) if (!x.english && !find(x) && todo.size < 16) {
+    const t = volume(x.title)[1], last = x.sub.replace(/,? \d{4}$/, '').split(/[,&]/)[0].trim().split(' ').pop();
+    if (t && !/[|#<>[\]{}]/.test(t) && !todo.has(t)) todo.set(t, [t, `${t} (${cat === 'book' ? 'romanzo' : 'fumetto'})`, ...(last ? [`${t} (${last})`] : [])]);
   }
-  const n = norm(q), seen = new Set();
-  return list
-    .filter(x => x.cover)
-    .map((x, i) => {
-      const t = norm(x.title);
-      const hit = covers(x.title, q) || (x.alt && covers(x.alt, q)) || covers(`${x.title} ${x.sub}`, q);
-      const own = covers(x.title, q) || (x.alt && covers(x.alt, q));   // the words are in the title itself
-      return { x, i, own, score: (hit ? 4 : 0) + (t === n ? 2 : 0) + (x.bonus || 0) };
-    })
-    .sort((a, b) => b.score - a.score || a.i - b.i)
-    .filter(({ x, score }, _, all) => {
-      const id = `${norm(x.title)}|${norm(x.sub).slice(0, 14)}`;
-      if (seen.has(id) || seen.has(x.page) || (score < 2 && all[0].score >= 4)) return false;
-      seen.add(id).add(x.page);
-      return true;
-    })
-    .slice(0, 18).map(r => ({ ...r.x, hit: r.own }));
+  if (LOCAL_WIKI && todo.size) {
+    const get = await wikiPages(LOCAL_WIKI, [...todo.values()].flat().slice(0, 50), signal,
+      { prop: 'langlinks|templates|description', lllang: 'en', lllimit: 'max', tltemplates: 'Template:' + LOCAL_BOX[cat], tllimit: 'max' }).catch(() => () => null);
+    for (const [t, pages] of todo) for (const p of pages.map(get)) if (p?.templates && p.langlinks?.[0]) {
+      const name = p.langlinks[0].title.split('#')[0], about = p.description || '';
+      if (!/\(disambiguation\)$/.test(name) && !(cat === 'comic' && (onScreen(name, about) || onScreen(p.title, about)))) learn(t, bare(name), about);
+    }
+  }
+  return shop.map(x => { const t = !x.english && find(x); return t ? { ...x, title: t, alt: [x.title, ...(x.alt || [])], twin: true } : x; });
+}
+
+// Best matches first, each work once. `seen` remembers what an earlier batch already showed.
+function rank(list, q, seen, strong) {
+  const writer = x => (x.extra ? x.sub : x.sub.match(/\b(?:by|di|da) (.*)$/)?.[1] || '');
+  const about = list.map(x => ({ x, own: named(x, q), author: !named(x, q) && covers(writer(x), q) }));
+  const byAuthor = about.filter(r => r.author).length > about.filter(r => r.own).length;   // a writer's name was typed: the books come before the biographies
+  const scored = about.map(({ x, own, author }, i) => {
+    const hit = own || namesOf(x).some(t => covers(`${t} ${x.sub}`, q));
+    const minor = /\b(character|superhero|supervillain|fictional|magazine|organi[sz]ation)\b/i.test(x.sub);
+    return { x, i, own, score: (hit ? 4 : 0) + (isExactly(x, q) ? 3 : 0) + (author && byAuthor ? 4 : 0) + (x.bonus || 0)
+      + (x.extra ? 0 : 1) + (x.twin ? .75 : covers(x.title, q) && !x.page.startsWith(LOCAL_WIKI + ':') ? .5 : 0) - (minor ? 1 : 0) - (x.cover ? 0 : 1) };
+  }).sort((a, b) => b.score - a.score || a.i - b.i);
+  const sure = strong || scored[0]?.score >= 4;
+  return scored.filter(({ x, score }) => {
+    if (sure && score < 3) return false;
+    const t = norm(x.title), id = `${t}|${norm(x.sub.replace(/, \d{4}$/, '')).slice(0, 14)}`;
+    if (seen.has(id) || seen.has(x.page) || (x.page.startsWith('pc') && (seen.has(t) || seen.has(norm(x.title.replace(EDITION, '')))))) return false;
+    seen.add(id).add(x.page);
+    if (x.cover) seen.add(t);
+    return true;
+  }).map(({ x, own }) => ({ ...x, hit: own, line: covers(x.title, q) ? '' : (x.alt || []).find(t => t !== q && covers(t, q)) || '' }));
+}
+
+/* Wikipedia and AniList answer first. The shops, Open Library and the wider search follow in `later`, one batch each:
+   they go at the end of the list, so nothing moves under a finger. If the first ones found nothing sure, or no picture, the others are waited for. */
+async function findTitles(cat, q, signal) {
+  const kind = kindOf(cat), print = kind === 'book' || kind === 'comic', comic = kind === 'comic', seen = new Set();
+  const quiet = p => { p.catch(() => {}); return p; };   // failures are looked at when the batch is used
+  const library = print && quiet(openLibrary(q, comic, signal));
+  const shops = kind === 'game' ? quiet(pcGames(q, signal))
+    : print && quiet(Promise.allSettled([appleBooks(q, comic, signal), STORE_COUNTRY !== 'us' ? appleBooks(q, comic, signal, 'us') : []]).then(r => {
+      if (r[0].status === 'rejected') throw r[0].reason;
+      return r.flatMap(x => x.value || []).filter(x => covers(`${x.title} ${x.sub}`, q));
+    }));
+  const [pages, mangas] = await Promise.allSettled([wikis(cat, q, signal), comic ? manga(q, signal) : []]);
+  if (signal.aborted) throw new Error('stopped');
+
+  // Manga are on Wikipedia and on AniList: one entry, with the AniList cover.
+  const isManga = x => /\b(manga|manhwa|webtoon|japanese|korean)\b/i.test(x.sub), left = [...(mangas.value || [])];
+  const main = (pages.value || []).map(x => {
+    const i = isManga(x) ? left.findIndex(m => norm(m.title) === norm(x.title) || m.alt.some(a => norm(a) === norm(x.title))) : -1;
+    if (i < 0) return x;
+    const [m] = left.splice(i, 1);
+    return { ...m, title: x.title, alt: [...new Set([...(x.alt || []), m.title, ...m.alt])] };
+  }).concat(left);
+
+  const translated = p => (print ? quiet(p.then(a => (a.length ? inEnglish(cat, a, main, signal) : a))) : p);
+  const waiting = [shops, library].filter(Boolean).map(translated);
+  let all = main, failed = pages.status === 'rejected' ? pages.reason : null, partial = !!failed || !!pages.value?.partial || mangas.status === 'rejected';
+  while (waiting.length && (!all.some(x => named(x, q)) || (all.some(x => isExactly(x, q)) && !all.some(x => x.cover && isExactly(x, q))))) {
+    try {
+      const more = await waiting.shift(), pic = x => more.find(y => y.cover && [y.title, y.title.replace(EDITION, '')].some(t => norm(t) === norm(x.title)));
+      all = all.map(x => { const p = !x.cover && pic(x); return p ? { ...x, cover: p.cover, small: p.small, ar: 0 } : x; }).concat(more);   // a page without a picture borrows one
+    } catch { partial = true; }
+    if (signal.aborted) throw new Error('stopped');
+  }
+  if (!all.length && failed) throw failed;
+  const list = rank(all, q, seen), sure = list.some(x => x.hit);
+  // An Italian name that is exactly one English name: look for that too, so "I Puffi" also finds each Smurfs album.
+  const twin = list.find(x => x.line && isExactly(x, q)), name = twin && plainQuery(twin.title);
+  const wider = name && Promise.all([enWiki(cat, name, signal), kind === 'game' ? pcGames(name, signal) : [], print ? appleBooks(name, comic, signal, 'us') : []].map(p => Promise.resolve(p).catch(() => [])))
+    .then(a => rank(a.flat().filter(x => covers(x.title, name) && !(comic && onScreen(x.page, x.sub))
+      && (kind !== 'book' || by(twin.sub, x.sub.replace(/^.*\bby /, '')))), name, seen, true));
+  list.later = [...waiting.map(p => p.then(a => rank(a, q, seen, sure))), wider].filter(Boolean).map(quiet);
+  list.partial = partial;
+  return list;
+}
+const titleCache = new Map();
+function searchAll(cat, raw, signal) {
+  const q = plainQuery(raw), k = `${cat}|${norm(q)}`;
+  if (!q) return Promise.resolve([]);
+  return remember(titleCache, k, () => findTitles(cat, q, signal).then(r => {
+    for (const p of r.later) p.catch(() => titleCache.delete(k));
+    return r;
+  }), r => !r.partial);
+}
+// Typing the same words again doesn't ask again. Failed, stopped or incomplete searches are not kept.
+function remember(box, key, make, good = () => true) {
+  if (!box.has(key)) {
+    const p = make();
+    box.set(key, p);
+    p.then(r => { if (!good(r)) box.delete(key); }, () => box.delete(key));
+    if (box.size > 60) box.delete(box.keys().next().value);
+  }
+  return box.get(key);
 }
 
 /* ---------- searching by name: directors, actors, studios, series, authors ----------
@@ -913,7 +1135,7 @@ const WHO = {
   comic: { roles: [['P50', 'Author'], ['P58', 'Writer'], ['P110', 'Artist'], ['P170', 'Creator'], ['P179', 'Series']],
     keep: '?w wdt:P31/wdt:P279* ?t . VALUES ?t { wd:Q1004 wd:Q8274 wd:Q725377 wd:Q838795 wd:Q14406742 wd:Q21198342 }' },
 };
-const PER_NAME = 12, NAMES = 3;
+const PER_NAME = 40, NAMES = 3;
 // "Director, writer and producer", in the order of the list above
 const roleText = (roles, order) => {
   const r = [...new Set(roles)].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map((x, i) => (i ? x.toLowerCase() : x));
@@ -949,13 +1171,11 @@ async function wikidataNames(cat, q, signal) {
   }));
   if (!groups.length) return [];
   // 3. covers and a short line for each title
-  const titles = [...new Set(groups.flatMap(g => g.works.map(w => w.title)))].slice(0, 50);
-  const pages = await wiki('en', { titles: titles.join('|'), redirects: 1 }, signal).catch(() => []);
-  const byTitle = new Map(pages.map(p => [p.title, p]));
+  const page = await wikiPages('en', groups.flatMap(g => g.works.map(w => w.title)), signal).catch(() => () => null);
   return groups.map(g => ({
     ...g,
     works: g.works.map(w => {
-      const p = byTitle.get(w.title), x = p ? fromWiki(p) : { title: bare(w.title), sub: '', cover: '', ar: 0, page: w.title };
+      const p = page(w.title), x = p ? fromWiki(p) : { title: bare(w.title), sub: '', cover: '', ar: 0, page: w.title };
       const series = w.roles.every(r => r === 'Series');
       return { ...x, role: series ? x.sub : roleText(w.roles, who.roles.map(r => r[1])) };
     }).sort((a, b) => !!b.cover - !!a.cover),
@@ -964,11 +1184,8 @@ async function wikidataNames(cat, q, signal) {
 
 // Manga authors come from AniList, which has their covers too.
 async function mangaNames(q, signal) {
-  const query = 'query($s:String){Page(perPage:3){staff(search:$s){name{full native} description(asHtml:false) staffMedia(type:MANGA,sort:POPULARITY_DESC,perPage:12){edges{staffRole node{id format isAdult title{english romaji} coverImage{extraLarge} startDate{year}}}}}}}';
-  const d = await getJSON('https://graphql.anilist.co', signal, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query, variables: { s: q } }),
-  });
-  return d.data.Page.staff.filter(s => covers(s.name.full, q) && s.staffMedia.edges.length).slice(0, 2).map(s => ({
+  const d = await aniList('query($s:String){Page(perPage:3){staff(search:$s){name{full native} description(asHtml:false) staffMedia(type:MANGA,sort:POPULARITY_DESC,perPage:25){edges{staffRole node{id format isAdult title{english romaji} coverImage{extraLarge} startDate{year}}}}}}}', q, signal);
+  return d.staff.filter(s => covers(s.name.full, q) && s.staffMedia.edges.length).slice(0, 2).map(s => ({
     name: s.name.full, about: 'Manga author',
     works: s.staffMedia.edges.filter(e => !e.node.isAdult && e.node.format !== 'NOVEL').map(e => ({
       title: e.node.title.english || e.node.title.romaji, sub: ['Manga', e.node.startDate.year].filter(Boolean).join(', '),
@@ -981,19 +1198,14 @@ const nameCache = new Map();
 function searchNames(cat, raw, signal) {
   const q = plainQuery(raw);
   if (q.length < 3 || cat === 'book') return Promise.resolve([]);   // books already match their authors
-  const key = `${cat}|${norm(q)}`;
-  if (!nameCache.has(key)) {
+  return remember(nameCache, `${cat}|${norm(q)}`, () => {
     const jobs = cat === 'comic' ? [mangaNames(q, signal), wikidataNames(cat, q, signal)] : [wikidataNames(cat, q, signal)];
-    const p = Promise.allSettled(jobs).then(r => {
+    return Promise.allSettled(jobs).then(r => {
       if (r.every(x => x.status === 'rejected')) throw r[0].reason;
       const seen = new Set();
       return r.flatMap(x => x.value || []).filter(g => !seen.has(norm(g.name)) && seen.add(norm(g.name))).slice(0, NAMES);
     });
-    nameCache.set(key, p);
-    p.catch(() => nameCache.delete(key));    // a failed or stopped search is tried again next time
-    if (nameCache.size > 60) nameCache.delete(nameCache.keys().next().value);
-  }
-  return nameCache.get(key);
+  });
 }
 
 
@@ -1057,7 +1269,7 @@ const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
 function todayView() {
-  const p = plan(0), picks = p.picks.map(findItem).filter(Boolean);
+  const p = plan(0), picks = p.picks.map(findItem).filter(Boolean).sort((a, b) => toRead(a) - toRead(b)), three = picks.length > 2;
   const any = KEYS.some(c => state.now[c] || stayed(c));
   const left = h('div', { class: 'plan' });
   const out = [h('div', { class: 'top' }, heading(0), h('div', { class: 'tools' }, remButton(),
@@ -1069,19 +1281,19 @@ function todayView() {
     h('p', null, 'In Safari tap Share, then Add to Home Screen. The installed app keeps its own data, so add your titles there.')));
 
   if (picks.length) {
-    left.append(h('div', { class: 'shelf duo', role: 'group', 'aria-label': 'Today’s plan' }, picks.map(it => {
+    left.append(h('div', { class: `shelf duo ${three ? 'trio' : ''}`, role: 'group', 'aria-label': 'Today’s plan' }, picks.map(it => {
       const done = p.done.includes(it.id);
       return h('div', { class: 'slot lit' }, stand(coverEl(it)),
         h('div', { class: 'tag' }, CATS[it.cat].name, h('div', { class: 'name' }, it.title),
           h('button', { class: `pill ${done ? 'on' : ''}`, type: 'button', 'aria-pressed': String(done), 'aria-label': `${it.title}: done for today`, onclick: () => toggleDone(it.id) },
-            icon(done ? 'check' : 'ring', 20), done ? 'Done' : 'Mark done')));
+            icon(done ? 'check' : 'ring', 20), done || three ? 'Done' : 'Mark done')));
     })));
   } else {
-    const ahead = plan(1).picks.map(id => findItem(id).title).join(' and ');
+    const ahead = pickedNames(1);
     left.append(h('p', { class: 'lede' }, !any
-      ? 'Add what you’re playing, reading and watching. Then pick two for tomorrow.'
+      ? 'Add what you’re playing, reading and watching. Then choose what’s for tomorrow.'
       : ahead ? `Nothing was planned for today. Tomorrow it’s ${ahead}.`
-      : 'Nothing was planned for today. Pick two for tomorrow and they’ll be waiting here.'));
+      : 'Nothing was planned for today. Choose what’s for tomorrow and it’ll be waiting here.'));
     if (any && !ahead) left.append(h('div', { style: { 'margin-top': '16px' } }, pill('Plan tomorrow', () => go('tomorrow'), 'tomorrow')));
     if (!any && canSync && !account) left.append(h('div', { style: { 'margin-top': '16px' } }, pill('I already have an account', openSettings, 'person')));
   }
@@ -1119,12 +1331,15 @@ function tomorrowView() {
   queueMicrotask(paintPicks);
   return [
     h('div', { class: 'top' }, heading(1)),
-    h('p', { class: 'lede' }, any ? 'Tap two to light them up. That’s tomorrow.' : 'Add what’s in progress first. Then you can light up two for tomorrow.'),
+    h('p', { class: 'lede' }, any ? 'Tap two, plus something to read.' : 'Add what’s in progress first. Then you can light up what’s for tomorrow.'),
     h('div', { class: 'shelves' }, h('div', { class: 'shelf' }, KEYS.slice(0, 3).map(slot)), h('div', { class: 'shelf two' }, KEYS.slice(3).map(slot))),
-    any && h('div', { class: 'count', 'aria-live': 'polite' }, h('span', { class: 'bulbs', 'aria-hidden': 'true' }, h('i'), h('i')), h('p')),
+    any && bulbs(),
     notesPart(),
   ];
 }
+// Two bulbs for anything, and one with a book for what to read.
+const bulbs = () => h('div', { class: 'count', 'aria-live': 'polite' },
+  h('span', { class: 'bulbs', 'aria-hidden': 'true' }, h('i'), h('i'), h('i', { class: 'read' }, icon('book', 17))), h('p'));
 // Changes classes in place, so the light fades in instead of jumping.
 function paintPicks() {
   const { picks } = plan(1);
@@ -1134,19 +1349,21 @@ function paintPicks() {
     el.classList.toggle('dim', !on);
     el.setAttribute('aria-pressed', String(on));
   }
-  view.querySelectorAll('.bulbs i').forEach((b, i) => b.classList.toggle('on', i < picks.length));
+  const reading = picks.some(id => toRead(findItem(id))), others = picks.length - reading;
+  view.querySelectorAll('.bulbs i').forEach((b, i) => b.classList.toggle('on', i < 2 ? i < others : reading));
   const p = $('.count p', view);
-  if (p) p.textContent = picks.length ? picks.map(id => findItem(id).title).join(' and ') : 'Nothing lit yet';
+  if (p) p.textContent = !picks.length ? 'Nothing lit yet'
+    : pickedNames(1) + (picks.length === 2 && !reading && (state.now.book || state.now.comic) ? '. You can still add a book or a comic.' : '');
 }
 function togglePick(id, el) {
   const p = dayPlan(1);
   if (p.picks.includes(id)) p.picks = p.picks.filter(x => x !== id);
-  else if (p.picks.length < 2) p.picks.push(id);
+  else if (hasRoom(p.picks, findItem(id))) p.picks.push(id);
   else {
     const b = $('.bulbs', view);
     for (const x of [b, $('.cover', el)]) { x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }
-    // Say it next to the two bulbs when they are on screen, otherwise in a toast.
-    const say = 'Two is the limit. Switch one off first.', p2 = $('.count p', view);
+    // Say it next to the bulbs when they are on screen, otherwise in a toast.
+    const say = 'Two, plus a book or a comic, is the limit. Switch one off first.', p2 = $('.count p', view);
     if (p2.getBoundingClientRect().bottom < $('.tabs').getBoundingClientRect().top) {
       p2.textContent = say;
       clearTimeout(togglePick.t);
@@ -1181,7 +1398,6 @@ function wishlistView() {
 }
 
 const wide = matchMedia('(min-width:900px)');
-const perShelf = () => (wide.matches ? Math.max(4, Math.floor((innerWidth - 300) / 158)) : innerWidth >= 500 ? 4 : 3);
 function tierLine(it) {
   const t = TIERS[it.cat]?.[it.tier];
   return t && h('span', { class: `tier ${it.tier}` }, icon(t.icon, 15), t.name);
@@ -1207,9 +1423,12 @@ const addFinished = () => openSearch('library', BACKLOG.includes(filter) ? filte
 
 function libraryView() {
   const all = state.library, count = c => all.filter(x => c === 'all' || x.cat === c).length;
-  const out = [h('div', { class: 'top' }, h('h1', { tabindex: '-1' }, 'Library'),
-    filter !== 'film' && count(filter) > 0 && pill('Add finished', addFinished, 'plus'),
-    wide.matches && count(filter) > 0 && findBox())];
+  const some = count(filter) > 0, add = some && filter !== 'film';
+  const out = [h('div', { class: 'top' }, h('h1', { tabindex: '-1' }, 'Library'), h('div', { class: 'tools' },
+    some && lookSwitch(),
+    add && (wide.matches ? pill('Add finished', addFinished, 'plus')
+      : h('button', { class: 'round', type: 'button', 'aria-label': 'Add finished', onclick: addFinished }, icon('plus')))),
+    wide.matches && some && findBox())];
 
   out.push(chips('Category', [['all', 'All', count('all')], ...KEYS.map(c => [c, CATS[c].name, count(c), c])], filter,
     c => { filter = c; level = 'all'; render(); }));
@@ -1237,28 +1456,54 @@ function libraryView() {
     return out;
   }
 
-  if (wide.matches) return [...out, deskWall(items)];
-  const per = perShelf();
-  for (const [g, list] of groupByDate(items)) {
-    const sec = h('section', { class: 'sec' }, h('h2', null, g));
-    for (let i = 0; i < list.length; i += per) sec.append(h('div', { class: 'shelf', style: { '--n': per } }, list.slice(i, i + per).map(it =>
-      h('button', { class: 'slot', type: 'button', onclick: () => openItem('library', it.cat, it.id) },
-        stand(coverEl(it, 'lazy')), h('span', { class: 'tag' }, h('span', { class: 'name' }, it.title), tierLine(it))))));
-    out.push(sec);
-  }
-  return out;
+  return [...out, libraryWall(items)];
 }
 
-// This year by month, older years in one group each, then titles without a date in alphabetical order.
-function groupByDate(list) {
-  const items = [...list];
-  const year = dayKey(0).slice(0, 4), groups = new Map();
-  items.sort((a, b) => (b.finished || '').localeCompare(a.finished || '') || (a.finished ? b.id.localeCompare(a.id) : a.title.localeCompare(b.title)));
-  for (const it of items) {
-    const g = !it.finished ? 'Earlier' : it.finished.startsWith(year) ? monthYear(it.finished) : it.finished.slice(0, 4);
-    groups.set(g, [...(groups.get(g) || []), it]);
-  }
-  return [...groups];
+/* Grid or list, always in one alphabetical run, with nothing in between.
+   The grid is a bookcase: covers alone, because they already carry their names.
+   The list is for reading: names, how far each game was taken, and when it was finished. */
+const LOOK_KEY = 'nightstand.look';          // each device remembers its own
+let libLook = 'grid';
+try { if (localStorage.getItem(LOOK_KEY) === 'list') libLook = 'list'; } catch { /* the grid, then */ }
+function lookSwitch() {
+  return h('div', { class: 'look', role: 'group', 'aria-label': 'Layout' }, [['grid', 'Grid'], ['list', 'List']].map(([k, name]) =>
+    h('button', { type: 'button', 'aria-pressed': String(libLook === k), 'aria-label': name, title: name, onclick: () => {
+      libLook = k;
+      try { localStorage.setItem(LOOK_KEY, k); } catch { /* only for now */ }
+      render();
+      $('.look [aria-pressed=true]', view)?.focus({ preventScroll: true });
+    } }, icon(k, 20))));
+}
+
+const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }), letters = t => t.replace(/^[^\p{L}\p{N}]+/u, '');
+const byName = items => [...items].sort((a, b) => collator.compare(letters(a.title), letters(b.title)) || a.id.localeCompare(b.id));
+const monthOf = k => fromKey(k).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+
+let libFind = '', refill = () => {};
+function findBox() {
+  return h('input', { class: 'seek', type: 'search', value: libFind, placeholder: 'Search your library', 'aria-label': 'Search your library', 'data-keep': 'seek',
+    autocomplete: 'off', spellcheck: 'false', oninput: e => { libFind = e.target.value; refill(); } });
+}
+function libraryWall(items) {
+  const box = h('div'), open = it => () => openItem('library', it.cat, it.id);
+  const onShelf = it => {
+    const t = TIERS[it.cat]?.[it.tier], cover = coverEl(it, 'lazy');
+    if (it.tier === 'max') cover.append(h('span', { class: 'medal' }, icon(t.icon, 15)));
+    return h('button', { class: 'slot', type: 'button', 'aria-label': [it.title, CATS[it.cat].name, t?.name].filter(Boolean).join(', '), onclick: open(it) },
+      stand(cover), h('span', { class: 'cap', 'aria-hidden': 'true' }, it.title));
+  };
+  const inList = it => h('li', null, h('button', { class: 'line', type: 'button', onclick: open(it) },
+    h('span', { class: 'thumb' }, coverEl(it, 'lazy')),
+    h('span', { class: 'what' }, h('span', { class: 'name' }, it.title),
+      h('span', { class: 'meta' }, filter === 'all' ? h('span', { class: 'of' }, icon(it.cat, 16), CATS[it.cat].name) : it.sub && h('span', { class: 'of' }, it.sub), tierLine(it))),
+    it.finished && h('time', { datetime: it.finished }, monthOf(it.finished))));
+  refill = () => {
+    const q = norm(libFind), list = byName(q ? items.filter(x => norm(`${x.title} ${x.sub}`).includes(q)) : items);
+    box.replaceChildren(!list.length ? h('p', { class: 'lede' }, `Nothing in this section matches “${libFind.trim()}”.`)
+      : libLook === 'grid' ? h('div', { class: 'wall' }, list.map(onShelf)) : h('ul', { class: 'az' }, list.map(inList)));
+  };
+  refill();
+  return box;
 }
 
 function letterboxdPart() {
@@ -1358,7 +1603,7 @@ function unfinish(c) {
     if (x.done) t.done = t.done.filter(y => y !== it.id);
     if (x.lit) {
       if (m.picks.includes(x.next)) m.picks = m.picks.map(y => (y === x.next ? it.id : y));
-      else if (!m.picks.includes(it.id) && m.picks.length < 2) m.picks.push(it.id);
+      else if (!m.picks.includes(it.id) && hasRoom(m.picks, it)) m.picks.push(it.id);
     }
     delete t.stay[c];
   });
@@ -1502,7 +1747,7 @@ function openSearch(where, c, getItem) {
     const input = h('input', {
       class: 'find', type: 'search', value: start, 'data-focus': true, autocomplete: 'off', autocorrect: 'off', spellcheck: 'false',
       enterkeyhint: 'search', 'aria-label': 'Title or name', placeholder: HINT[c],
-      oninput: () => { query = input.value.trim(); clearTimeout(timer); timer = setTimeout(run, 450); own(); },
+      oninput: () => { query = input.value.trim(); clearTimeout(timer); timer = setTimeout(run, 500); own(); },
       onkeydown: e => { if (e.key === 'Enter') { clearTimeout(timer); run(); input.blur(); } },
     });
     const list = h('div', { class: 'found', 'aria-live': 'polite' });
@@ -1575,38 +1820,61 @@ function openSearch(where, c, getItem) {
       list.replaceChildren(...Array.from({ length: 6 }, () => h('div', { class: 'slot' }, stand(h('div', { class: 'cover' })))));
       who.replaceChildren();
       // Titles and names are searched at the same time; each appears as soon as it is ready.
-      let titles = null, names = null, broke = false;
+      let titles = null, names = null, broke = false, gaps = false, waiting = 0;
+      const cards = new Map(), sizes = new Map();
       const card = (x, line) => {
         const have = past && state.library.find(y => y.cat === c && norm(y.title) === norm(x.title) && norm(y.sub) === norm(x.sub));
+        const pic = coverEl({ cat: c, title: x.title, cover: x.cover, ar: x.ar }, '', x.small || x.cover);
+        $('img', pic)?.addEventListener('error', () => { x.cover = ''; });      // a picture that doesn't open is not saved either
         return h('button', { class: 'slot', type: 'button', onclick: () => {
           if (have) { start = query; openItem('library', c, have.id); } else choose({ cover: x.cover, ar: x.ar || 0 }, x.title, x.sub);
         } },
-          stand(coverEl({ cat: c, title: x.title, cover: x.cover, ar: x.ar }, '', x.small || x.cover)),
-          h('span', { class: 'tag' }, h('b', { class: 'name' }, x.title), have ? h('span', { class: 'have' }, 'In your library') : h('span', null, line ?? x.sub)));
+          stand(pic), h('span', { class: 'tag' }, h('b', { class: 'name' }, x.title), have ? h('span', { class: 'have' }, 'In your library') : h('span', null, line || x.sub)));
+      };
+      // A long list starts short and grows with a button. What is already on screen is left alone.
+      const fill = (box, id, items, first, line) => {
+        const n = sizes.get(id) || first, more = items.length - n;
+        const want = items.slice(0, n).map(x => cards.get(x) || cards.set(x, card(x, line(x))).get(x));
+        if (more > 0) want.push(h('button', { class: 'pill more', type: 'button', onclick: () => {
+          sizes.set(id, n + 36); paint(); cards.get(items[n])?.focus({ preventScroll: true });
+        } }, `Show more (${more})`));
+        let i = 0;
+        while (i < want.length && box.children[i] === want[i]) i++;
+        while (box.children.length > i) box.lastChild.remove();
+        box.append(...want.slice(i));
+        return box;
       };
       const paint = () => {
         if (me !== ctl) return;
         const groups = names || [], strong = (titles || []).some(x => x.hit);
         // Loose matches (a film that only mentions the director) give way to the director's own list.
-        const shown = titles && (groups.length && !strong ? [] : titles);
-        if (titles) { list.className = 'found'; list.replaceChildren(...shown.map(x => card(x))); }
+        const shown = titles && (groups.length && !strong ? [] : titles), done = titles && names && !waiting;
+        if (titles && (shown.length || groups.length || done)) { list.className = 'found'; fill(list, '', shown, 18, x => x.line); }
         // a title already shown above is not repeated under the name
-        const seen = new Set((titles && shown.length ? shown : []).flatMap(x => [x.page, norm(x.title)]));
+        const seen = new Set((shown || []).flatMap(x => [x.page, norm(x.title)]));
         who.replaceChildren(...groups.map(g => [g, g.works.filter(w => !seen.has(w.page) && !seen.has(norm(w.title)))]).filter(([, ws]) => ws.length).map(([g, ws]) =>
           h('section', { class: 'person' },
             h('h3', null, g.name), g.about && h('p', { class: 'info' }, g.about),
-            h('div', { class: 'found' }, ws.map(w => card(w, w.role))))));
-        results.replaceChildren(...(strong || !groups.length ? [list, who] : [who, list]));
-        const done = titles && names, none = done && !shown.length && !groups.length;
-        msg.textContent = !none ? ''
-          : broke ? (navigator.onLine ? 'The cover search isn’t answering. Try again in a minute, or add it yourself:' : 'You’re offline, so covers can’t be searched. You can still add it yourself:')
-          : `No covers found for “${q}”. Check the spelling, or add it yourself:`;
+            fill(h('div', { class: 'found' }), g.name, ws, 12, w => w.role))));
+        const order = strong || !groups.length ? [list, who] : [who, list];
+        if (results.firstChild !== order[0]) results.replaceChildren(...order);
+        const none = done && !shown.length && !groups.length;
+        msg.textContent = none
+          ? broke || gaps ? (navigator.onLine ? 'The cover search isn’t answering. Try again in a minute, or add it yourself:' : 'You’re offline, so covers can’t be searched. You can still add it yourself:')
+            : `Nothing found for “${q}”. Check the spelling, or add it yourself:`
+          : done && gaps ? 'One of the catalogues didn’t answer, so something may be missing. You can search again in a minute.' : '';
       };
       // If the titles are only loose matches, wait a moment for the names, so the results don't jump under a finger.
-      const named = searchNames(c, q, me.signal).then(r => { names = r; }, () => { names = []; });
-      named.then(paint);
-      searchAll(c, q, me.signal).then(r => { titles = r; }, () => { titles = []; broke = true; })
-        .then(() => (titles.some(x => x.hit) || names ? null : Promise.race([named, new Promise(ok => setTimeout(ok, 1500))])))
+      const people = searchNames(c, q, me.signal).then(r => { names = r; }, () => { names = []; });
+      people.then(paint);
+      searchAll(c, q, me.signal).then(r => {
+        titles = r; gaps = !!r.partial;
+        for (const p of r.later || []) {       // more results, added at the end
+          waiting++;
+          p.then(a => { titles = titles.concat(a); }, () => { gaps = true; }).then(() => { waiting--; paint(); });
+        }
+      }, () => { titles = []; broke = true; })
+        .then(() => (titles.some(x => x.hit) || names ? null : Promise.race([people, new Promise(ok => setTimeout(ok, 1500))])))
         .then(paint);
     }
     own();
@@ -1642,7 +1910,7 @@ function openSettings() {
       h('h3', null, 'When a day ends'),
       h('p', { class: 'info' }, `A new day starts at ${DAY_STARTS_AT}:00, so a late night still counts as today.`),
       h('h3', null, 'Where covers come from'),
-      h('p', { class: 'info' }, 'Wikipedia, Wikidata, Apple Books, Open Library and AniList. Only the words you type are sent to them.')),
+      h('p', { class: 'info' }, 'Wikipedia, Wikidata, Apple Books, Open Library, AniList, CheapShark and Steam. Only the words you type are sent to them.')),
   ]);
 }
 
@@ -1685,7 +1953,7 @@ async function restore(f) {
 
 /* ---------- reminders ----------
    Things to remember on a day: appointments, visits, calls. They are written from Tomorrow,
-   show up by themselves when the app is opened on their day, and if a day goes by
+   show up by themselves when the app is opened on their day (when the list can still be changed), and if a day goes by
    without ticking them, the app asks whether to move them to another day or delete them. */
 
 const noteSort = (a, b) => a.day.localeCompare(b.day) || a.time.localeCompare(b.time) || a.id.localeCompare(b.id);
@@ -1710,13 +1978,12 @@ function notesPart() {
     later.length > 0 && h('button', { class: 'link', type: 'button', onclick: openUpcoming }, `${later.length} more on later days`));
 }
 
-// The small button on Today that opens the reminders again.
+// The small button on Today that opens the reminders: to tick them, change them or add new ones.
 function remButton(desk) {
   const n = lateNotes().length + openNotes().length, all = notesOn(dayKey(0)).length + lateNotes().length;
-  if (!all) return null;
-  const label = n ? plural(n, 'reminder') : 'Reminders done';
+  const label = n ? plural(n, 'reminder') : all ? 'Reminders done' : 'Reminders';
   return desk ? pill(label, openReminders, 'bell')
-    : h('button', { class: 'round bell', type: 'button', 'aria-label': label, onclick: openReminders }, icon('bell', 22), n > 0 && h('b', { 'aria-hidden': 'true' }, String(n)));
+    : h('button', { class: `round bell ${all ? '' : 'none-yet'}`, type: 'button', 'aria-label': label, onclick: openReminders }, icon('bell', 22), n > 0 && h('b', { 'aria-hidden': 'true' }, String(n)));
 }
 
 function openNote(id, day = dayKey(1)) {
@@ -1762,35 +2029,59 @@ function openUpcoming() {
   });
 }
 
-// The window that opens with the app.
+// The window that opens with the app. Today's list can be changed all day: add, edit, move, delete.
 function openReminders() {
+  let draft = '', typing = false, menu = '', gone = null;
   showSheet(() => {
     const late = lateNotes(), today = notesOn(dayKey(0)), soon = notesOn(dayKey(1)).length;
-    const redo = () => { save(); render(); paintSheet(); };
-    const move = (n, d) => { n.day = d; n.done = false; redo(); };
+    const redo = lost => {
+      const y = $('.body', dlg)?.scrollTop || 0;
+      gone = lost || null;
+      save(); render(); paintSheet();
+      $('.body', dlg).scrollTop = y;
+    };
+    const move = (n, d) => { n.day = d; n.done = false; menu = ''; redo(); };
+    const drop = n => { state.notes = state.notes.filter(x => x.id !== n.id); menu = ''; redo(n); };
     const other = n => {
       const pick = h('input', { type: 'date', min: dayKey(0), 'aria-label': `Another day for ${n.text}`,
         onclick: e => { try { e.target.showPicker(); } catch { /* the field itself opens it */ } },
         onchange: e => { const v = e.target.value; if (/^\d{4}-\d\d-\d\d$/.test(v) && v >= dayKey(0)) move(n, v); } });
       return h('span', { class: 'pill picker' }, icon('calendar', 18), 'Another day', pick);
     };
+    const field = h('input', { type: 'text', value: draft, placeholder: 'Add something for today', 'aria-label': 'Add something for today', maxlength: 200,
+      autocomplete: 'off', enterkeyhint: 'done', 'data-focus': typing, oninput: () => { draft = field.value; } });
+    typing = false;
+    const quick = h('form', { class: 'quick', novalidate: true, onsubmit: e => {
+      e.preventDefault();
+      const n = cleanNote({ text: field.value, day: dayKey(0) });
+      if (!n) return field.focus();
+      state.notes.push(n);
+      draft = ''; typing = true;               // ready for the next one
+      redo();
+    } }, field, h('button', { class: 'pill', type: 'submit' }, icon('plus', 18), 'Add'));
     return [
       sheetTop('Reminders'),
       h('div', { class: 'body rem' },
+        gone && h('p', { class: 'gone', role: 'status' }, h('span', null, `“${gone.text}” deleted.`),
+          h('button', { type: 'button', onclick: () => { state.notes.push(gone); redo(); } }, 'Undo')),
         late.length > 0 && h('section', null, h('h3', null, 'Not done yet'), late.map(n => h('div', { class: 'late' },
           h('p', { class: 'ltext' }, n.text),
           h('p', { class: 'info' }, `${dayName(n.day)}${n.time ? `, ${n.time}` : ''}. Move it to another day, or delete it?`),
           h('div', { class: 'moves' },
             pill('Today', () => move(n, dayKey(0))), pill('Tomorrow', () => move(n, dayKey(1))), other(n),
             pill('It’s done', () => { n.done = true; n.day = dayKey(0); redo(); }, 'check'),
-            h('button', { class: 'pill bad', type: 'button', onclick: () => { state.notes = state.notes.filter(x => x.id !== n.id); redo(); } }, 'Delete'))))),
+            h('button', { class: 'pill bad', type: 'button', onclick: () => drop(n) }, 'Delete'))))),
         h('section', null, h('h3', null, 'Today'),
           today.length ? h('ul', { class: 'tick' }, today.map(n => h('li', { class: n.done ? 'done' : '' },
             h('button', { class: 'tickb', type: 'button', 'aria-pressed': String(n.done), 'aria-label': `Done: ${n.text}`, onclick: () => { n.done = !n.done; redo(); } }, icon(n.done ? 'check' : 'ring', 24)),
-            h('button', { class: 'ntext', type: 'button', onclick: () => openNote(n.id) }, n.time && h('time', null, n.time), h('span', null, n.text)))))
-            : h('p', { class: 'info' }, late.length ? 'Nothing else for today.' : 'Nothing for today.')),
+            h('button', { class: 'ntext', type: 'button', onclick: () => openNote(n.id) }, n.time && h('time', null, n.time), h('span', null, n.text)),
+            h('button', { class: 'tickb dots', type: 'button', 'aria-label': `Change ${n.text}`, 'aria-expanded': String(menu === n.id), onclick: () => { menu = menu === n.id ? '' : n.id; redo(); } }, icon('more', 22)),
+            menu === n.id && h('div', { class: 'moves' }, pill('Edit', () => openNote(n.id)), pill('Tomorrow', () => move(n, dayKey(1))), other(n),
+              h('button', { class: 'pill bad', type: 'button', onclick: () => drop(n) }, 'Delete')))))
+            : h('p', { class: 'info' }, late.length ? 'Nothing else for today.' : 'Nothing for today yet.'),
+          quick),
         h('p', { class: 'info soon' }, soon ? `Tomorrow: ${plural(soon, 'reminder')}.` : ''),
-        h('div', { class: 'acts' }, btn('Add a reminder', () => openNote(null, dayKey(1))))),
+        h('div', { class: 'acts' }, btn('Add for another day', () => openNote(null, dayKey(1))))),
     ];
   }, { cls: 'remind' });
 }
@@ -2139,13 +2430,13 @@ function deskToday() {
       state.next[c] && h('div', { class: 'doing' }, pill(`Start ${state.next[c].title}`, () => startNext(c)))));
   }
 
-  const ahead = plan(1).picks.map(id => findItem(id).title).join(' and ');
+  const ahead = pickedNames(1);
   const allDone = picks.length && picks.every(x => p.done.includes(x.id));
-  const line = !any && !picks.length ? 'Add what you’re playing, reading and watching. Then pick two for tomorrow.'
+  const line = !any && !picks.length ? 'Add what you’re playing, reading and watching. Then choose what’s for tomorrow.'
     : allDone ? 'All done for today.'
-    : picks.length ? (picks.length > 1 ? 'The two lit ones are today’s plan.' : 'The lit one is today’s plan.')
+    : picks.length ? (picks.length > 1 ? `The ${picks.length > 2 ? 'three' : 'two'} lit ones are today’s plan.` : 'The lit one is today’s plan.')
     : ahead ? `Nothing was planned for today. Tomorrow it’s ${ahead}.`
-    : 'Nothing was planned for today. Pick two for tomorrow and they’ll be lit here.';
+    : 'Nothing was planned for today. Choose what’s for tomorrow and it’ll be lit here.';
   return [
     h('div', { class: 'top' }, h('div', null, heading(0), h('p', { class: 'lede' }, line)), h('div', { class: 'tools' }, remButton(true),
       !any && canSync && !account ? pill('I already have an account', openSettings, 'person')
@@ -2159,8 +2450,8 @@ function deskTomorrow() {
   queueMicrotask(paintPicks);
   return [
     h('div', { class: 'top' }, h('div', null, heading(1),
-      h('p', { class: 'lede' }, any ? 'Click two to light them up. That’s tomorrow.' : 'Add what’s in progress first. Then you can light up two for tomorrow.')),
-      any && h('div', { class: 'count', 'aria-live': 'polite' }, h('span', { class: 'bulbs', 'aria-hidden': 'true' }, h('i'), h('i')), h('p'))),
+      h('p', { class: 'lede' }, any ? 'Click two to light them up, plus something to read.' : 'Add what’s in progress first. Then you can light up what’s for tomorrow.')),
+      any && bulbs()),
     deck(KEYS.map(c => {
       const it = state.now[c];
       return h('div', { class: 'col' }, it
@@ -2189,34 +2480,13 @@ function deskWishlist() {
   ];
 }
 
-/* One continuous shelf: the date stands above the first title of each group. */
-let libFind = '', refill = () => {};
-function findBox() {
-  return h('input', { class: 'seek', type: 'search', value: libFind, placeholder: 'Search your library', 'aria-label': 'Search your library', 'data-keep': 'seek',
-    autocomplete: 'off', spellcheck: 'false', oninput: e => { libFind = e.target.value; refill(); } });
-}
-function deskWall(items) {
-  const wall = h('div', { class: 'wall' });
-  refill = () => {
-    const q = norm(libFind), got = q ? items.filter(x => norm(`${x.title} ${x.sub}`).includes(q)) : items;
-    const line = groupByDate(got).flatMap(([g, list]) => list.map((it, i) => [it, i ? '' : g]));
-    const per = perShelf(), rows = [];
-    for (let i = 0; i < line.length; i += per) rows.push(h('div', { class: 'shelf', style: { '--n': per } }, line.slice(i, i + per).map(([it, g]) =>
-      h('button', { class: 'slot', type: 'button', onclick: () => openItem('library', it.cat, it.id) },
-        g && h('span', { class: 'when' }, g), stand(coverEl(it, 'lazy')), h('span', { class: 'tag' }, h('span', { class: 'name' }, it.title), tierLine(it))))));
-    wall.replaceChildren(...(rows.length ? rows : [h('p', { class: 'lede' }, `Nothing in this section matches “${libFind.trim()}”.`)]));
-  };
-  refill();
-  return wall;
-}
-
 /* keyboard: 1 to 4 for the sections, / to search, arrows between covers */
 const TABS = ['today', 'tomorrow', 'wishlist', 'library'];
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const el = document.activeElement, field = el?.matches('input,textarea');
   if (e.key.startsWith('Arrow')) {
-    const all = [...(dlg.open ? dlg : view).querySelectorAll('button.slot')], at = all.indexOf(el);
+    const all = [...(dlg.open ? dlg : view).querySelectorAll('button.slot,button.line')], at = all.indexOf(el);
     const side = e.key === 'ArrowLeft' || e.key === 'ArrowRight', back = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
     let to;
     if (at < 0) { if (e.key === 'ArrowDown' && el?.matches('.find') || side && !field && !dlg.open && el?.matches('h1,body')) to = all[0]; }
@@ -2305,9 +2575,6 @@ $('.tabs').append(h('div', { class: 'brand' }, 'Nightstand'), ...TABS.map(t =>
 const photosReady = loadPhotos();
 render();
 photosReady.then(() => { if (photos.size && !dlg.open) render(); });
-
-let shelfWidth = perShelf();
-addEventListener('resize', () => { if (perShelf() !== shelfWidth) { shelfWidth = perShelf(); if (tab === 'library' && !dlg.open) render(); } });
 
 // Two windows on the same computer: pick up what the other one saved.
 addEventListener('storage', e => {

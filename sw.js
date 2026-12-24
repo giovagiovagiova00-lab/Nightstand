@@ -1,5 +1,5 @@
 /* Lets Nightstand open without a connection. */
-const SHELL = 'nightstand-shell-v2';
+const SHELL = 'nightstand-shell-v3';
 const COVERS = 'nightstand-covers';   // filled by the app itself
 const FILES = ['./', 'config.js', 'manifest.json', 'icon-180.png', 'icon-512.png'];
 
